@@ -53,12 +53,24 @@
   .contact{margin:20px 6vw 60px;padding:48px 6vw;text-align:center}
   .contact .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
   footer{text-align:center;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
   .reveal.show{opacity:1;transform:none}
+  .reveal.left{transform:translateX(-26px)}
+  .reveal.right{transform:translateX(26px)}
+  .reveal.left.show,.reveal.right.show{transform:none}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--green);z-index:20}
+  .hero{position:relative}
+  .hero::before{content:'';position:absolute;top:-40px;right:4vw;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.16),transparent 65%);pointer-events:none;transform:translateY(var(--py,0));will-change:transform}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .cursor{animation:none}
+  }
   @media(max-width:640px){nav .links a{margin-left:14px;font-size:14px}nav .links a:nth-child(2){display:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <nav>
   <div class="logo">&lt;Emani-Taqwa /&gt;</div>
   <div class="links">
@@ -68,7 +80,7 @@
 </nav>
 
 <header class="hero">
-  <div class="prompt">Welcome to my portfolio</div>
+  <div class="prompt reveal">Welcome to my portfolio</div>
   <h1>Md Alif<span>.</span><br>I build apps &amp; websites<span class="cursor"></span></h1>
   <p>Assalamu alaikum. I am a developer from Bangladesh building Android apps, business websites and web systems for clients worldwide — clean design, honest pricing, and work that actually helps your business grow.</p>
   <div class="cta">
@@ -77,7 +89,7 @@
   </div>
 </header>
 
-<section id="about" class="about">
+<section id="about" class="about reveal left">
   <h2>About Me</h2>
   <p class="sub">A short introduction.</p>
   <p>I am <strong>Md Alif</strong>, founder of <strong>Taqwa Agency</strong>, based in <strong>Bangladesh</strong> and working with clients around the world.</p>
@@ -135,7 +147,7 @@
   </div>
 </section>
 
-<div class="contact glass">
+<div class="contact glass reveal">
   <h2 style="text-align:center">Have a project?</h2>
   <p style="color:var(--muted);margin:12px auto 24px;max-width:560px">Message me on WhatsApp or email — I usually reply within a few hours, in sha Allah.</p>
   <div class="row">
@@ -146,8 +158,27 @@
 
 <footer>© 2026 Md Alif · Taqwa Agency · Always trust in Allah</footer>
 <script>
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // staggered reveal for cards inside each grid
+  document.querySelectorAll('.grid').forEach(g=>{
+    [...g.children].forEach((c,i)=>{ if(c.classList.contains('reveal')) c.style.transitionDelay=(i*110)+'ms'; });
+  });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}
+  }),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // scroll progress bar + subtle hero glow parallax (rAF-throttled, light)
+  const bar=document.getElementById('progress'),hero=document.querySelector('.hero');
+  let ticking=false;
+  function onScroll(){
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    if(!reduce&&hero) hero.style.setProperty('--py',(h.scrollTop*.12)+'px');
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  onScroll();
 </script>
 </body>
 </html>
