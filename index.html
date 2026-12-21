@@ -28,7 +28,7 @@
     background-attachment:fixed}
   ::selection{background:var(--green);color:#03240f}
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),#00b4ff);z-index:30}
-  nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 6vw;position:sticky;top:0;z-index:20;
+  nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 6vw;width:100%;box-sizing:border-box;overflow:hidden;position:sticky;top:0;z-index:20;
     background:rgba(4,16,10,.86);border-bottom:1px solid var(--line)}
   .logo{font-weight:800;font-size:20px;letter-spacing:.2px;color:#fff;white-space:nowrap}
   .logo b{color:var(--green)}
@@ -123,8 +123,9 @@
     html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee .track{animation:none}
   }
   @media(max-width:680px){
-    nav{padding:14px 5vw}nav a{font-size:13.5px;padding:7px 12px}nav a.hire{padding:8px 16px}
-    nav .links a:nth-child(1),nav .links a:nth-child(2){display:none}
+    nav{padding:12px 4vw;gap:8px}.logo{font-size:17px}nav a{font-size:13px;padding:7px 10px}nav a.hire{padding:8px 14px;margin-left:0}
+    nav .links{gap:2px;padding:4px}
+    nav .links a:nth-child(1),nav .links a:nth-child(2),nav .links a:nth-child(3){display:none}
     .hero{padding:60px 0 44px}.wrap{padding:0 5vw}section{padding:50px 0 6px}
     .btn{padding:13px 24px}
   }
