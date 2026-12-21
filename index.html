@@ -4,178 +4,254 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taqwa Agency — Android Apps &amp; Websites by Md Alif</title>
-<meta name="description" content="Md Alif builds Android apps and business websites for clients worldwide. Try the free Daily Hisab app demo and order a similar app for your business.">
+<meta name="description" content="Taqwa Agency builds Android apps and business websites for clients worldwide. Try the free Daily Hisab app demo and order a similar app for your business.">
 <meta name="keywords" content="Android app developer, website developer, Bangladesh, Taqwa Agency, Md Alif, business website, WordPress">
 <meta name="author" content="Md Alif">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Taqwa Agency — Android Apps &amp; Websites by Md Alif">
-<meta property="og:description" content="I build apps and websites that work for your business. Free app demo available.">
+<meta property="og:description" content="We build apps and websites that work for your business. Free app demo available.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030805'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%2300ff88' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041a10'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='32' font-weight='bold' fill='%2300e887' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{--bg:#030805;--green:#00ff88;--text:#e6fff2;--muted:#8fb8a2;--line:rgba(0,255,136,.28)}
-  html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg) radial-gradient(circle at 50% -10%,rgba(0,255,136,.12),transparent 55%);color:var(--text);overflow-x:hidden;line-height:1.6}
-  .mono{font-family:'Courier New',monospace}
-  nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;position:sticky;top:0;background:rgba(3,8,5,.9);border-bottom:1px solid var(--line);z-index:10}
-  .logo{font-weight:700;font-size:19px;color:var(--green);font-family:'Courier New',monospace}
-  nav a{color:var(--text);text-decoration:none;margin-left:22px;font-size:15px}
-  nav a:hover{color:var(--green)}
-  .glass{background:rgba(0,255,136,.045);border:1px solid var(--line);border-radius:16px;transition:border-color .25s,transform .25s}
-  .glass:hover{border-color:rgba(0,255,136,.6);transform:translateY(-3px)}
-  .btn{display:inline-block;padding:13px 28px;color:var(--green);text-decoration:none;font-weight:600}
-  .btn.primary{background:var(--green);color:#03240f;border-color:var(--green)}
-  .hero{padding:76px 6vw 56px;max-width:1100px}
-  .prompt{color:var(--green);font-family:'Courier New',monospace;font-size:15px;letter-spacing:.4px}
-  h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin:14px 0 18px;font-weight:800}
-  h1 span{color:var(--green)}
-  .cursor{display:inline-block;width:11px;height:.95em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .hero p{color:var(--muted);font-size:17px;max-width:660px}
-  .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
-  section{padding:52px 6vw;max-width:1200px;margin:auto}
-  h2{font-size:29px;color:var(--green);margin-bottom:6px;font-family:'Courier New',monospace}
-  h2::before{content:'> ';color:var(--muted)}
-  .sub{color:var(--muted);margin-bottom:26px;max-width:680px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .card{padding:26px}
-  .card h3{color:#fff;margin-bottom:8px;font-size:18px}
-  .card p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
-  .tag{display:inline-block;font-family:'Courier New',monospace;font-size:12px;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:14px}
-  .dl{padding:10px 20px;font-size:14px;margin:4px 6px 0 0}
-  .skills{display:flex;gap:10px;flex-wrap:wrap}
-  .skills span{padding:9px 18px;color:var(--green);font-size:14.5px;border-radius:999px}
-  .price{font-size:30px;color:var(--green);font-weight:800;margin:8px 0}
-  .price small{font-size:14px;color:var(--muted);font-weight:400}
-  .about p{color:var(--muted);max-width:760px;margin-bottom:14px;font-size:16px}
-  .about strong{color:var(--text)}
-  .contact{margin:20px 6vw 60px;padding:48px 6vw;text-align:center}
-  .contact .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-  footer{text-align:center;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
-  .reveal.show{opacity:1;transform:none}
-  .reveal.left{transform:translateX(-26px)}
-  .reveal.right{transform:translateX(26px)}
-  .reveal.left.show,.reveal.right.show{transform:none}
-  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--green);z-index:20}
-  .hero{position:relative}
-  .hero::before{content:'';position:absolute;top:-40px;right:4vw;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.16),transparent 65%);pointer-events:none;transform:translateY(var(--py,0));will-change:transform}
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
-    .cursor{animation:none}
+  :root{
+    --bg:#04100a;--bg2:#071a10;--green:#00e887;--mint:#7dffc4;--text:#eafff3;--muted:#93b8a3;
+    --line:rgba(125,255,196,.16);--card:rgba(255,255,255,.035);--radius:22px;
   }
-  @media(max-width:640px){nav .links a{margin-left:14px;font-size:14px}nav .links a:nth-child(2){display:none}}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);line-height:1.65;overflow-x:hidden;
+    background:
+      radial-gradient(720px 420px at 12% -6%,rgba(0,232,135,.16),transparent 60%),
+      radial-gradient(640px 420px at 92% 4%,rgba(0,180,255,.10),transparent 60%),
+      radial-gradient(800px 520px at 50% 108%,rgba(0,232,135,.08),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+    background-attachment:fixed}
+  ::selection{background:var(--green);color:#03240f}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),#00b4ff);z-index:30}
+  nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 6vw;position:sticky;top:0;z-index:20;
+    background:rgba(4,16,10,.86);border-bottom:1px solid var(--line)}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.2px;color:#fff;white-space:nowrap}
+  .logo b{color:var(--green)}
+  nav .links{display:flex;align-items:center}
+  nav a{color:var(--muted);text-decoration:none;margin-left:26px;font-size:15px;font-weight:500;transition:color .2s}
+  nav a:hover{color:#fff}
+  nav a.hire{color:#03240f;background:var(--green);padding:9px 20px;border-radius:999px;font-weight:700}
+  nav a.hire:hover{background:var(--mint)}
+  .wrap{max-width:1180px;margin:auto;padding:0 6vw}
+  .hero{padding:92px 0 64px;position:relative;text-align:left}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);
+    padding:7px 16px;border-radius:999px;font-size:13.5px;color:var(--mint);font-weight:600;letter-spacing:.3px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+  h1{font-size:clamp(40px,7.4vw,76px);line-height:1.05;letter-spacing:-1.5px;font-weight:850;margin:26px 0 20px}
+  h1 .grad{background:linear-gradient(92deg,var(--green),#00b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;max-width:680px}
+  .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15.5px;
+    border:1px solid var(--line);color:var(--text);background:var(--card);transition:transform .2s,background .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px);border-color:rgba(125,255,196,.5)}
+  .btn.primary{background:linear-gradient(92deg,var(--green),#00c96f);color:#03240f;border-color:transparent}
+  .btn.primary:hover{background:linear-gradient(92deg,var(--mint),var(--green))}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:52px 0 8px}
+  .stat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px 22px}
+  .stat b{display:block;font-size:17px;color:#fff;margin-bottom:3px}
+  .stat span{color:var(--muted);font-size:14px}
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:44px 0 6px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee .track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;color:var(--muted);font-weight:700;letter-spacing:2.5px;font-size:13px;text-transform:uppercase;white-space:nowrap}
+  .marquee .track b{color:var(--green);font-weight:700}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  section{padding:66px 0 10px}
+  .label{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  h2{font-size:clamp(28px,4.4vw,40px);letter-spacing:-.8px;line-height:1.15;font-weight:820;color:#fff}
+  .sub{color:var(--muted);margin:12px 0 32px;max-width:680px;font-size:16.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+  .card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    border-radius:var(--radius);padding:30px;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(125,255,196,.45)}
+  .card h3{color:#fff;font-size:20px;margin-bottom:9px;letter-spacing:-.3px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:2px;color:var(--green);
+    border:1px solid var(--line);border-radius:999px;padding:4px 13px;margin-bottom:18px}
+  .card .btn{padding:11px 22px;font-size:14.5px;margin:2px 8px 0 0}
+  .features{list-style:none;margin:4px 0 20px;color:var(--muted);font-size:14.5px}
+  .features li{padding:5px 0 5px 26px;position:relative}
+  .features li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
+  /* About premium card */
+  .about-card{border:1px solid rgba(125,255,196,.28);border-radius:28px;padding:clamp(28px,5vw,52px);position:relative;overflow:hidden;
+    background:
+      radial-gradient(520px 300px at 88% -10%,rgba(0,232,135,.16),transparent 62%),
+      radial-gradient(420px 280px at -6% 112%,rgba(0,180,255,.10),transparent 62%),
+      linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+  .about-card h2{max-width:640px}
+  .about-card .lead{color:#cfe9da;font-size:17.5px;max-width:760px;margin:18px 0 14px}
+  .about-card p{color:var(--muted);max-width:760px;margin-bottom:14px;font-size:16px}
+  .about-card strong{color:#fff}
+  .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:30px}
+  .value{border:1px solid var(--line);background:rgba(4,16,10,.45);border-radius:18px;padding:20px 22px}
+  .value b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+  .value b::before{content:'✓ ';color:var(--green)}
+  .value span{color:var(--muted);font-size:14px}
+  .skills{display:flex;gap:11px;flex-wrap:wrap}
+  .skills span{border:1px solid var(--line);background:var(--card);color:var(--mint);font-weight:600;
+    padding:11px 22px;border-radius:999px;font-size:15px}
+  .price{font-size:38px;color:#fff;font-weight:850;letter-spacing:-1px;margin:10px 0 4px}
+  .price small{font-size:16px;color:var(--green);font-weight:700}
+  .popular{border-color:rgba(0,232,135,.55);background:linear-gradient(160deg,rgba(0,232,135,.10),rgba(255,255,255,.02))}
+  .contact{margin:70px 0 76px;text-align:center;border:1px solid rgba(125,255,196,.28);border-radius:28px;
+    padding:clamp(36px,6vw,60px) 6vw;position:relative;overflow:hidden;
+    background:radial-gradient(560px 300px at 50% -20%,rgba(0,232,135,.18),transparent 62%),linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+  .contact p{color:var(--muted);margin:14px auto 28px;max-width:560px;font-size:16.5px}
+  .contact .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:34px 6vw;text-align:center;color:var(--muted);font-size:14px}
+  footer .flogo{color:#fff;font-weight:800;font-size:17px;margin-bottom:6px}
+  footer .flogo b{color:var(--green)}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee .track{animation:none}
+  }
+  @media(max-width:680px){
+    nav{padding:14px 5vw}nav a{margin-left:16px;font-size:14px}
+    nav .links a:nth-child(1),nav .links a:nth-child(2){display:none}
+    .hero{padding:60px 0 44px}.wrap{padding:0 5vw}section{padding:50px 0 6px}
+    .btn{padding:13px 24px}
+  }
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <nav>
-  <div class="logo">Taqwa Agency</div>
+  <div class="logo">Taqwa<b> Agency</b></div>
   <div class="links">
     <a href="#about">About</a><a href="#apps">Apps</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
-    <a href="https://wa.me/8801956397716">Hire Me</a>
+    <a class="hire" href="https://wa.me/8801956397716">Hire Me</a>
   </div>
 </nav>
 
+<div class="wrap">
 <header class="hero">
-  <div class="prompt reveal">Welcome to my portfolio</div>
-  <h1>Taqwa Agency<span>.</span><br>We build apps &amp; websites<span class="cursor"></span></h1>
+  <span class="badge reveal"><i></i>Welcome to my portfolio</span>
+  <h1>Taqwa Agency<span class="grad">.</span><br>We build <span class="grad">apps &amp; websites</span> that grow your business.</h1>
   <p>Assalamu alaikum. I am a developer from Bangladesh building Android apps, business websites and web systems for clients worldwide — clean design, honest pricing, and work that actually helps your business grow.</p>
   <div class="cta">
-    <a class="btn glass primary" href="#apps">See My Apps</a>
-    <a class="btn glass" href="https://wa.me/8801956397716">Start a Project →</a>
+    <a class="btn primary" href="#apps">See My Apps</a>
+    <a class="btn" href="https://wa.me/8801956397716">Start a Project →</a>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><b>Offline-first apps</b><span>Fast even on low-end phones, no server cost</span></div>
+    <div class="stat reveal"><b>Worldwide clients</b><span>Working remotely from Bangladesh</span></div>
+    <div class="stat reveal"><b>Fast delivery</b><span>Clear timeline, honest updates</span></div>
+    <div class="stat reveal"><b>WhatsApp support</b><span>Direct contact, quick replies</span></div>
   </div>
 </header>
 
-<section id="about" class="about reveal left">
-  <h2>About Me</h2>
-  <p class="sub">A short introduction.</p>
-  <p>I am <strong>Md Alif</strong>, founder of <strong>Taqwa Agency</strong>, based in <strong>Bangladesh</strong> and working with clients around the world.</p>
-  <p>I build practical software for real businesses: Android apps for daily work, fast business websites that bring customers, WordPress sites, and digital marketing support. My focus is simple — premium look, smooth performance even on low-end phones, and clear communication from start to delivery.</p>
-  <p>Try my live app demo below. If you like it, I can build something similar for your business.</p>
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Android Apps <b>✦</b></span><span>Business Websites <b>✦</b></span><span>WordPress <b>✦</b></span><span>Online Shops <b>✦</b></span><span>Web Systems <b>✦</b></span><span>Digital Marketing <b>✦</b></span>
+  <span>Android Apps <b>✦</b></span><span>Business Websites <b>✦</b></span><span>WordPress <b>✦</b></span><span>Online Shops <b>✦</b></span><span>Web Systems <b>✦</b></span><span>Digital Marketing <b>✦</b></span>
+</div></div>
+
+<section id="about">
+  <div class="about-card reveal">
+    <span class="label">About Taqwa Agency</span>
+    <h2>Practical software for real businesses, built with care.</h2>
+    <p class="lead">I am <strong>Md Alif</strong>, founder of <strong>Taqwa Agency</strong> — a small, focused studio based in <strong>Bangladesh</strong>, serving clients <strong>around the world</strong>.</p>
+    <p>We build Android apps for everyday business work, fast websites that turn visitors into customers, WordPress sites, and digital marketing support. Every project gets a premium look, smooth performance even on low-end phones, and clear communication from the first message to final delivery.</p>
+    <p>Try our live app demo below. If you like what you see, we can build something similar — tailored to your business.</p>
+    <div class="values">
+      <div class="value"><b>Fast delivery</b><span>A clear timeline, and we respect it.</span></div>
+      <div class="value"><b>Honest pricing</b><span>No hidden cost. Quote before we start.</span></div>
+      <div class="value"><b>WhatsApp support</b><span>Talk directly with the developer.</span></div>
+      <div class="value"><b>Offline-first apps</b><span>Your data stays in your phone. Safe.</span></div>
+    </div>
+  </div>
 </section>
 
 <section id="apps">
-  <h2>My Apps — Live Demo</h2>
+  <span class="label">Live Demo</span>
+  <h2>My Apps</h2>
   <p class="sub">Download the demo, use it yourself, then order an app like this for your business.</p>
   <div class="grid">
-    <div class="card glass reveal">
+    <div class="card reveal">
       <span class="tag">ANDROID APP · LIVE DEMO</span>
       <h3>Daily Hisab</h3>
-      <p>Daily income &amp; expense, bazar list and dues tracking. Fully offline — no live server, all data stays safely in the user's own phone, with backup download &amp; import and selectable themes.</p>
-      <p>Premium glass design · 100% offline · Backup / restore</p>
-      <a class="btn glass dl" href="base.apk" download>Download Demo</a>
-      <a class="btn glass dl" href="https://wa.me/8801956397716?text=Assalamu%20alaikum%2C%20I%20saw%20the%20Daily%20Hisab%20demo.%20I%20want%20a%20similar%20app%20for%20my%20business.">Order Similar App</a>
+      <p>Daily income &amp; expense, bazar list and dues tracking for everyday people and small shops.</p>
+      <ul class="features">
+        <li>Fully offline — no live server, data stays in your phone</li>
+        <li>Backup download &amp; import</li>
+        <li>Selectable themes, premium glass design</li>
+      </ul>
+      <a class="btn primary" href="base.apk" download>Download Demo</a>
+      <a class="btn" href="https://wa.me/8801956397716?text=Assalamu%20alaikum%2C%20I%20saw%20the%20Daily%20Hisab%20demo.%20I%20want%20a%20similar%20app%20for%20my%20business.">Order Similar App</a>
     </div>
-    <div class="card glass reveal">
+    <div class="card reveal">
       <span class="tag">COMING SOON</span>
       <h3>Next App</h3>
       <p>More useful apps for everyday people and small businesses are on the way, in sha Allah.</p>
-      <a class="btn glass dl" href="https://wa.me/8801956397716">Notify Me</a>
+      <a class="btn" href="https://wa.me/8801956397716">Notify Me</a>
     </div>
   </div>
 </section>
 
 <section id="services">
-  <h2>Services</h2>
-  <p class="sub">What I can build for you.</p>
+  <span class="label">Services</span>
+  <h2>What I can build for you</h2>
+  <p class="sub">From a simple landing page to a full business system — one point of contact, start to finish.</p>
   <div class="grid">
-    <div class="card glass reveal"><span class="tag">APP</span><h3>Android Apps</h3><p>Business apps with admin panel, database and clean, premium UI.</p></div>
-    <div class="card glass reveal"><span class="tag">WEB</span><h3>Websites</h3><p>Fast business websites &amp; landing pages that bring customers.</p></div>
-    <div class="card glass reveal"><span class="tag">SHOP</span><h3>Online Shops</h3><p>Product catalog, order system and WhatsApp ordering.</p></div>
-    <div class="card glass reveal"><span class="tag">SYSTEM</span><h3>Web Systems</h3><p>POS, stock and hisab — custom tools for your daily work.</p></div>
+    <div class="card reveal"><span class="tag">APP</span><h3>Android Apps</h3><p>Business apps with admin panel, database and clean, premium UI.</p></div>
+    <div class="card reveal"><span class="tag">WEB</span><h3>Websites</h3><p>Fast business websites &amp; landing pages that bring customers.</p></div>
+    <div class="card reveal"><span class="tag">SHOP</span><h3>Online Shops</h3><p>Product catalog, order system and WhatsApp ordering.</p></div>
+    <div class="card reveal"><span class="tag">SYSTEM</span><h3>Web Systems</h3><p>POS, stock and hisab — custom tools for your daily work.</p></div>
   </div>
 </section>
 
 <section>
+  <span class="label">Expertise</span>
   <h2>What I Do</h2>
   <p class="sub">Services I deliver for my clients.</p>
-  <div class="skills">
-    <span class="glass">Android Apps</span><span class="glass">Business Websites</span><span class="glass">WordPress</span><span class="glass">Digital Marketing</span>
+  <div class="skills reveal">
+    <span>Android Apps</span><span>Business Websites</span><span>WordPress</span><span>Digital Marketing</span>
   </div>
 </section>
 
 <section id="pricing">
-  <h2>Pricing</h2>
-  <p class="sub">Honest starting prices in USD. Final quote depends on your project — message me on WhatsApp for an exact price.</p>
+  <span class="label">Pricing</span>
+  <h2>Honest prices, no surprises</h2>
+  <p class="sub">Starting prices in USD. Final quote depends on your project — message me on WhatsApp for an exact price.</p>
   <div class="grid">
-    <div class="card glass reveal"><h3>Landing Page</h3><div class="price">$49<small>+</small></div><p>One page, mobile friendly, WhatsApp button, fast loading.</p></div>
-    <div class="card glass reveal"><h3>Business Website</h3><div class="price">$149<small>+</small></div><p>Multi-page website, contact form, Google Map, premium design.</p></div>
-    <div class="card glass reveal"><h3>Android App</h3><div class="price">Custom</div><p>With admin panel &amp; database. Quote on WhatsApp.</p></div>
+    <div class="card reveal"><span class="tag">LANDING PAGE</span><div class="price">$49<small>+</small></div><p>One page, mobile friendly, WhatsApp button, fast loading.</p></div>
+    <div class="card reveal popular"><span class="tag">BUSINESS WEBSITE</span><div class="price">$149<small>+</small></div><p>Multi-page website, contact form, Google Map, premium design.</p></div>
+    <div class="card reveal"><span class="tag">ANDROID APP</span><div class="price">Custom</div><p>With admin panel &amp; database. Quote on WhatsApp.</p></div>
   </div>
 </section>
 
-<div class="contact glass reveal">
-  <h2 style="text-align:center">Have a project?</h2>
-  <p style="color:var(--muted);margin:12px auto 24px;max-width:560px">Message me on WhatsApp or email — I usually reply within a few hours, in sha Allah.</p>
+<div class="contact reveal">
+  <span class="label">Contact</span>
+  <h2>Have a project in mind?</h2>
+  <p>Message me on WhatsApp or email — I usually reply within a few hours, in sha Allah.</p>
   <div class="row">
-    <a class="btn glass primary" href="https://wa.me/8801956397716">WhatsApp: 01956397716</a>
-    <a class="btn glass" href="mailto:mynameismdalif@gmail.com">mynameismdalif@gmail.com</a>
+    <a class="btn primary" href="https://wa.me/8801956397716">WhatsApp: 01956397716</a>
+    <a class="btn" href="mailto:mynameismdalif@gmail.com">mynameismdalif@gmail.com</a>
   </div>
 </div>
+</div>
 
-<footer>© 2026 Md Alif · Taqwa Agency · Always trust in Allah</footer>
+<footer>
+  <div class="flogo">Taqwa<b> Agency</b></div>
+  © 2026 Md Alif · Taqwa Agency · Always trust in Allah
+</footer>
 <script>
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // staggered reveal for cards inside each grid
-  document.querySelectorAll('.grid').forEach(g=>{
-    [...g.children].forEach((c,i)=>{ if(c.classList.contains('reveal')) c.style.transitionDelay=(i*110)+'ms'; });
+  document.querySelectorAll('.grid,.stats,.values').forEach(g=>{
+    [...g.children].forEach((c,i)=>{ if(c.classList.contains('reveal')) c.style.transitionDelay=(i*100)+'ms'; });
   });
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}
-  }),{threshold:.12});
+  }),{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  // scroll progress bar + subtle hero glow parallax (rAF-throttled, light)
-  const bar=document.getElementById('progress'),hero=document.querySelector('.hero');
-  let ticking=false;
+  const bar=document.getElementById('progress');let ticking=false;
   function onScroll(){
-    const h=document.documentElement;
-    const max=h.scrollHeight-h.clientHeight;
-    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
-    if(!reduce&&hero) hero.style.setProperty('--py',(h.scrollTop*.12)+'px');
-    ticking=false;
+    const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';ticking=false;
   }
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
   onScroll();
