@@ -28,7 +28,7 @@
     background-attachment:fixed}
   ::selection{background:var(--green);color:#03240f}
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),#00b4ff);z-index:30}
-  nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 6vw;width:100%;box-sizing:border-box;overflow:hidden;position:sticky;top:0;z-index:20;
+  nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 6vw;width:100%;box-sizing:border-box;position:sticky;top:0;z-index:20;
     background:rgba(4,16,10,.86);border-bottom:1px solid var(--line)}
   .logo{font-weight:800;font-size:20px;letter-spacing:.2px;color:#fff;white-space:nowrap}
   .logo b{color:var(--green)}
@@ -38,6 +38,28 @@
   nav a:active{transform:scale(.96)}
   nav a.hire{color:#03240f;background:linear-gradient(92deg,var(--green),#00c96f);font-weight:800;padding:9px 22px;margin-left:4px}
   nav a.hire:hover{color:#03240f;background:linear-gradient(92deg,var(--mint),var(--green))}
+  .burger{display:none;flex:none;width:44px;height:44px;border-radius:14px;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);padding:0;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .2s,border-color .2s}
+  .burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--mint);
+    transition:transform .3s ease,opacity .2s ease}
+  .burger:hover{background:rgba(0,232,135,.12);border-color:rgba(125,255,196,.45)}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{display:none;position:absolute;top:calc(100% + 10px);right:4vw;width:min(268px,88vw);
+    border:1px solid rgba(125,255,196,.30);border-radius:20px;padding:10px;z-index:25;
+    background:linear-gradient(160deg,rgba(10,34,21,.96),rgba(4,16,10,.96));
+    box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+    opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top right;
+    transition:opacity .28s ease,transform .28s ease,visibility .28s}
+  .mobile-menu.open{opacity:1;visibility:visible;transform:none}
+  .mobile-menu a{display:flex;align-items:center;justify-content:space-between;color:var(--text);
+    text-decoration:none;font-weight:650;font-size:16px;padding:13px 16px;border-radius:14px;
+    transition:background .2s,color .2s,transform .2s}
+  .mobile-menu a::after{content:'→';color:var(--green);font-weight:800}
+  .mobile-menu a:hover,.mobile-menu a:active{background:rgba(0,232,135,.13);color:#fff}
+  .mobile-menu a:active{transform:scale(.985)}
   .wrap{max-width:1180px;margin:auto;padding:0 6vw}
   .hero{padding:92px 0 64px;position:relative;text-align:left}
   .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);
@@ -120,12 +142,14 @@
   #cursorRing.hovering{width:52px;height:52px;border-color:rgba(125,255,196,.95);background:rgba(0,232,135,.08)}
   body.cursor-on #cursorGlow,body.cursor-on #cursorFx,body.cursor-on #cursorRing{opacity:1}
   @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee .track{animation:none}
+    html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee .track{animation:none}.mobile-menu,.burger,.burger span{transition:none}
   }
   @media(max-width:680px){
-    nav{padding:12px 4vw;gap:8px}.logo{font-size:17px}nav a{font-size:13px;padding:7px 10px}nav a.hire{padding:8px 14px;margin-left:0}
-    nav .links{gap:2px;padding:4px}
-    nav .links a:nth-child(1),nav .links a:nth-child(2),nav .links a:nth-child(3){display:none}
+    nav{padding:12px 4vw;gap:8px}.logo{font-size:17px;margin-right:auto}nav a{font-size:13.5px;padding:8px 13px}nav a.hire{padding:9px 17px;margin-left:0}
+    nav .links{gap:0;padding:4px}
+    nav .links a:not(.hire){display:none}
+    .burger{display:flex}
+    .mobile-menu{display:block}
     .hero{padding:60px 0 44px}.wrap{padding:0 5vw}section{padding:50px 0 6px}
     .btn{padding:13px 24px}
   }
@@ -138,6 +162,15 @@
   <div class="links">
     <a href="#about">About</a><a href="#apps">Apps</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
     <a class="hire" href="https://wa.me/8801956397716">Hire Me</a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#apps">Apps</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
   </div>
 </nav>
 
@@ -268,6 +301,25 @@
   }
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
   onScroll();
+
+  /* Mobile hamburger menu */
+  (function(){
+    const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+    if(!burger||!menu) return;
+    function setOpen(open){
+      burger.classList.toggle('open',open);
+      menu.classList.toggle('open',open);
+      burger.setAttribute('aria-expanded',open?'true':'false');
+      burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    }
+    burger.addEventListener('click',e=>{e.stopPropagation();setOpen(!menu.classList.contains('open'));});
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+    document.addEventListener('click',e=>{
+      if(menu.classList.contains('open')&&!menu.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape') setOpen(false);});
+    addEventListener('resize',()=>{if(innerWidth>680) setOpen(false);},{passive:true});
+  })();
 
   /* Desktop mouse glow + trail: fine pointer only, off for touch / reduced motion */
   (function(){
