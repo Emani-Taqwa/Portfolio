@@ -163,9 +163,26 @@
   .gallery figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:8px;font-weight:600}
   .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
   @media(max-width:680px){.case-grid{grid-template-columns:1fr}}
-  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
-  .lightbox.open{display:flex}
-  .lightbox img{max-width:96vw;max-height:92vh;border-radius:14px}
+  .lightbox{position:fixed;inset:0;background:rgba(2,10,6,.92);display:flex;align-items:center;justify-content:center;z-index:100;padding:18px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+  .lightbox.open{opacity:1;visibility:visible}
+  .lb-stage{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:96vw;touch-action:pan-y}
+  .lightbox img{max-width:96vw;max-height:82vh;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55);will-change:transform,opacity}
+  .lb-zoom{animation:lbZoom .45s cubic-bezier(.2,.9,.25,1.15)}
+  .lb-from-right{animation:lbFromRight .38s cubic-bezier(.2,.8,.25,1)}
+  .lb-from-left{animation:lbFromLeft .38s cubic-bezier(.2,.8,.25,1)}
+  @keyframes lbZoom{from{opacity:0;transform:scale(.82) translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes lbFromRight{from{opacity:0;transform:translateX(70px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes lbFromLeft{from{opacity:0;transform:translateX(-70px) scale(.97)}to{opacity:1;transform:none}}
+  .lb-bar{display:flex;align-items:center;gap:14px;color:#dff5e9;font-size:14px;font-weight:600}
+  .lb-counter{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 13px;border-radius:999px}
+  .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,30,20,.72);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;z-index:2}
+  .lb-btn:hover{background:rgba(0,201,111,.85)}
+  .lb-btn:active{transform:translateY(-50%) scale(.92)}
+  .lb-prev{left:14px}.lb-next{right:14px}
+  .lb-close{top:16px;right:16px;transform:none;width:44px;height:44px;font-size:22px}
+  .lb-close:active{transform:scale(.92)}
+  @media(max-width:680px){.lb-btn{width:42px;height:42px;font-size:23px}.lb-prev{left:8px}.lb-next{right:8px}.lightbox img{max-height:78vh}}
+  @media(prefers-reduced-motion:reduce){.lb-zoom,.lb-from-right,.lb-from-left{animation:none}.lightbox{transition:none}}
 </style>
 </head>
 <body>
@@ -429,12 +446,55 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a[href="base.apk"]');if(a&&window.va)va('event',{name:'Download Demo'});});</script>
 
-<div class="lightbox" id="lightbox"><img alt="Enlarged screenshot"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous picture">&#8249;</button>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="Enlarged screenshot">
+    <div class="lb-bar"><span id="lbCaption"></span><span class="lb-counter" id="lbCounter"></span></div>
+  </div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next picture">&#8250;</button>
+</div>
 <script>
-  const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
-  document.querySelectorAll('#work img').forEach(im=>im.addEventListener('click',()=>{lbImg.src=im.src;lb.classList.add('open')}));
-  lb.addEventListener('click',()=>lb.classList.remove('open'));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+  (function(){
+    const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),
+      cap=document.getElementById('lbCaption'),counter=document.getElementById('lbCounter'),
+      pics=[...document.querySelectorAll('#work img')];
+    let idx=0;
+    function show(i,anim){
+      idx=(i+pics.length)%pics.length;
+      const im=pics[idx],fig=im.closest('figure'),fc=fig?fig.querySelector('figcaption'):null;
+      lbImg.src=im.src; lbImg.alt=im.alt||'Screenshot';
+      cap.textContent=fc?fc.textContent:(im.alt||'');
+      counter.textContent=(idx+1)+' / '+pics.length;
+      lbImg.classList.remove('lb-zoom','lb-from-right','lb-from-left');
+      void lbImg.offsetWidth;
+      lbImg.classList.add(anim||'lb-zoom');
+      [idx+1,idx-1].forEach(j=>{const n=new Image();n.src=pics[(j+pics.length)%pics.length].src;});
+    }
+    function open(i){show(i,'lb-zoom');lb.classList.add('open');document.body.style.overflow='hidden';}
+    function close(){lb.classList.remove('open');document.body.style.overflow='';}
+    const next=()=>show(idx+1,'lb-from-right'),prev=()=>show(idx-1,'lb-from-left');
+    pics.forEach((im,i)=>im.addEventListener('click',()=>open(i)));
+    document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();next();});
+    document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();prev();});
+    document.getElementById('lbClose').addEventListener('click',e=>{e.stopPropagation();close();});
+    lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbStage')close();});
+    document.addEventListener('keydown',e=>{
+      if(!lb.classList.contains('open'))return;
+      if(e.key==='Escape')close();
+      else if(e.key==='ArrowRight')next();
+      else if(e.key==='ArrowLeft')prev();
+    });
+    let tx=null,ty=null;
+    lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+    lb.addEventListener('touchend',e=>{
+      if(tx===null)return;
+      const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}
+      tx=ty=null;
+    },{passive:true});
+  })();
 </script>
 </body>
 </html>
