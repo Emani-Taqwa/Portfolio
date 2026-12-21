@@ -526,7 +526,7 @@ var parts=[{t:'Taqwa Agency'},{t:'.',c:1},{br:1},{t:'We build '},{t:'apps & webs
 var total=parts.reduce(function(a,p){return a+(p.t?p.t.length:0)},0);
 function render(n){var h='',left=n;parts.forEach(function(p){if(p.br){if(left>0)h+='<br>';return}var take=Math.max(0,Math.min(p.t.length,left));var txt=p.t.slice(0,take);h+=p.c?'<span class="grad">'+txt+'</span>':txt;left-=take});el.innerHTML=h+'<span style="color:#00ff88">|</span>'}
 var i=0,dir=1,pause=0;
-setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=0}if(i<=0){i=0;dir=1;pause=0}},180);
+setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=0}if(i<=0){i=0;dir=1;pause=0}},120);
 })();
 </script>
 </body>
