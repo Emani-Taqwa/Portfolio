@@ -522,7 +522,7 @@ function render(n){var h='',left=n;for(var p of parts){if(p.br){if(left>0)h+='<b
 var i=0,dir=1;setInterval(function(){render(i);i+=dir;if(i>total){i=total;dir=-1;setTimeout(()=>{},0)}if(i<0){i=0;dir=1}},dir>0?70:35);
 // pause at ends via counter
 var pause=0;clearInterval();i=0;dir=1;
-setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=40}if(i<=0){i=0;dir=1;pause=15}},55);
+setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=90}if(i<=0){i=0;dir=1;pause=30}},110);
 })();
 </script>
 </body>
