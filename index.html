@@ -226,7 +226,7 @@ body>*{position:relative;z-index:1}
 <div class="wrap">
 <header class="hero">
   <span class="badge reveal"><i></i>Welcome to my portfolio</span>
-  <h1>Taqwa Agency<span class="grad">.</span><br>We build <span class="grad">apps &amp; websites</span> that grow your business.</h1>
+  <h1 id="typeH1" style="min-height:3.6em">Taqwa Agency.</h1>
   <p>Assalamu alaikum. I am a developer from Bangladesh building Android apps, business websites and web systems for clients worldwide — clean design, honest pricing, and work that actually helps your business grow.</p>
   <div class="cta">
     <a class="btn primary" href="#apps">See My Apps</a>
@@ -518,5 +518,15 @@ body>*{position:relative;z-index:1}
 </script>
 
 
+
+<script>
+(function(){var el=document.getElementById('typeH1');if(!el)return;
+var parts=[{t:'Taqwa Agency'},{t:'.',c:1},{br:1},{t:'We build '},{t:'apps & websites',c:1},{t:' that grow your business.'}];
+var total=parts.reduce(function(a,p){return a+(p.t?p.t.length:0)},0);
+function render(n){var h='',left=n;parts.forEach(function(p){if(p.br){if(left>0)h+='<br>';return}var take=Math.max(0,Math.min(p.t.length,left));var txt=p.t.slice(0,take);h+=p.c?'<span class="grad">'+txt+'</span>':txt;left-=take});el.innerHTML=h+'<span style="color:#00ff88">|</span>'}
+var i=total,dir=-1,pause=25;
+setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=25}if(i<=0){i=0;dir=1;pause=10}},240);
+})();
+</script>
 </body>
 </html>
