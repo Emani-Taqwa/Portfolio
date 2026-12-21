@@ -188,7 +188,6 @@
   @media(prefers-reduced-motion:reduce){.lb-zoom,.lb-from-right,.lb-from-left{animation:none}.lightbox{transition:none}}
 
 h1,h2,h3,.logo-text{font-family:'Share Tech Mono',monospace !important;letter-spacing:.5px}
-#matrix{position:fixed;inset:0;z-index:0;opacity:.14;pointer-events:none}
 body>*{position:relative;z-index:1}
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
@@ -509,13 +508,5 @@ body>*{position:relative;z-index:1}
   })();
 </script>
 
-<canvas id="matrix"></canvas>
-<script>
-(function(){var c=document.getElementById('matrix'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
-var chars='01アイウエオカキクケコサシスセソ<>/{}[]$#',fs=16,cols,drops;
-function init(){cols=Math.floor(c.width/fs);drops=Array(cols).fill(0).map(()=>Math.random()*40)}init();addEventListener('resize',init);
-setInterval(function(){x.fillStyle='rgba(3,20,12,0.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00ff88';x.font=fs+'px monospace';
-for(var i=0;i<cols;i++){var ch=chars[Math.floor(Math.random()*chars.length)];x.fillText(ch,i*fs,drops[i]*fs);if(drops[i]*fs>c.height&&Math.random()>0.976)drops[i]=0;drops[i]++}},55)})();
-</script>
 </body>
 </html>
