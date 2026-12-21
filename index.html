@@ -3,56 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emani Taqwa — Md Alif</title>
-<meta name="description" content="Md Alif builds websites, web apps and Android apps. Download app demos and hire for your project.">
+<title>Md Alif — Android Apps &amp; Websites | Taqwa Agency</title>
+<meta name="description" content="Md Alif builds Android apps and business websites for clients worldwide. Try the free Daily Hisab app demo and order a similar app for your business.">
+<meta name="keywords" content="Android app developer, website developer, Bangladesh, Taqwa Agency, Md Alif, business website, WordPress">
+<meta name="author" content="Md Alif">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Md Alif — Android Apps &amp; Websites | Taqwa Agency">
+<meta property="og:description" content="I build apps and websites that work for your business. Free app demo available.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030805'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='bold' fill='%2300ff88' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{--bg:#030805;--green:#00ff88;--green2:#00ccff;--text:#d7ffe9;--muted:#7fa893}
-  body{font-family:'Courier New',monospace;background:var(--bg) radial-gradient(circle at 50% -10%,rgba(0,255,136,.14),transparent 55%);color:var(--text);overflow-x:hidden}
-  .wrap{position:relative;z-index:1}
-  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;position:sticky;top:0;background:rgba(3,8,5,.72);;border-bottom:1px solid rgba(0,255,136,.25)}
-  .logo{font-weight:bold;font-size:20px;color:var(--green);text-shadow:0 0 14px rgba(0,255,136,.8)}
-  nav a{color:var(--text);text-decoration:none;margin-left:22px}
-  .glass{background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.45);;border-radius:16px;box-shadow:0 0 24px rgba(0,255,136,.12),inset 0 1px 0 rgba(255,255,255,.25);transition:.3s}
-  .glass:hover{transform:translateY(-4px);box-shadow:0 0 38px rgba(0,255,136,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-  .btn{display:inline-block;padding:14px 30px;color:var(--green);text-decoration:none;font-weight:bold;position:relative;overflow:hidden}
-  .btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
-  @keyframes shine{0%{left:-80%}55%{left:130%}100%{left:130%}}
-  .hero{padding:80px 6vw 60px;max-width:1100px}
-  .prompt{color:var(--green)}
-  h1{font-size:clamp(36px,7vw,68px);line-height:1.08;margin:16px 0;text-shadow:0 0 26px rgba(0,255,136,.45)}
+  :root{--bg:#030805;--green:#00ff88;--text:#e6fff2;--muted:#8fb8a2;--line:rgba(0,255,136,.28)}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg) radial-gradient(circle at 50% -10%,rgba(0,255,136,.12),transparent 55%);color:var(--text);overflow-x:hidden;line-height:1.6}
+  .mono{font-family:'Courier New',monospace}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;position:sticky;top:0;background:rgba(3,8,5,.9);border-bottom:1px solid var(--line);z-index:10}
+  .logo{font-weight:700;font-size:19px;color:var(--green);font-family:'Courier New',monospace}
+  nav a{color:var(--text);text-decoration:none;margin-left:22px;font-size:15px}
+  nav a:hover{color:var(--green)}
+  .glass{background:rgba(0,255,136,.045);border:1px solid var(--line);border-radius:16px;transition:border-color .25s,transform .25s}
+  .glass:hover{border-color:rgba(0,255,136,.6);transform:translateY(-3px)}
+  .btn{display:inline-block;padding:13px 28px;color:var(--green);text-decoration:none;font-weight:600}
+  .btn.primary{background:var(--green);color:#03240f;border-color:var(--green)}
+  .hero{padding:76px 6vw 56px;max-width:1100px}
+  .prompt{color:var(--green);font-family:'Courier New',monospace;font-size:15px;letter-spacing:.4px}
+  h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin:14px 0 18px;font-weight:800}
   h1 span{color:var(--green)}
-  .cursor{display:inline-block;width:12px;height:1em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  .cursor{display:inline-block;width:11px;height:.95em;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  .hero p{color:var(--muted);font-size:17px;max-width:640px}
-  .cta{margin-top:32px;display:flex;gap:16px;flex-wrap:wrap}
-  section{padding:50px 6vw;max-width:1200px;margin:auto}
-  h2{font-size:30px;color:var(--green);margin-bottom:6px}
-  h2::before{content:'> '}
-  .sub{color:var(--muted);margin-bottom:26px}
+  .hero p{color:var(--muted);font-size:17px;max-width:660px}
+  .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  section{padding:52px 6vw;max-width:1200px;margin:auto}
+  h2{font-size:29px;color:var(--green);margin-bottom:6px;font-family:'Courier New',monospace}
+  h2::before{content:'> ';color:var(--muted)}
+  .sub{color:var(--muted);margin-bottom:26px;max-width:680px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
   .card{padding:26px}
-  .card h3{color:#fff;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:14px;margin-bottom:18px}
-  .icon{font-size:32px;margin-bottom:12px}
-  .dl{padding:10px 22px;font-size:14px}
+  .card h3{color:#fff;margin-bottom:8px;font-size:18px}
+  .card p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .tag{display:inline-block;font-family:'Courier New',monospace;font-size:12px;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  .dl{padding:10px 20px;font-size:14px;margin:4px 6px 0 0}
   .skills{display:flex;gap:10px;flex-wrap:wrap}
-  .skills span{padding:8px 16px;color:var(--green);font-size:14px}
-  .price{font-size:28px;color:var(--green);font-weight:bold;margin:8px 0}
-  .contact{margin:20px 6vw 60px;padding:50px 6vw;text-align:center}
-  footer{text-align:center;padding:24px;color:var(--muted);font-size:13px;position:relative;z-index:1}
-  .reveal{opacity:0;transform:translateY(26px);transition:.7s}
+  .skills span{padding:9px 18px;color:var(--green);font-size:14.5px;border-radius:999px}
+  .price{font-size:30px;color:var(--green);font-weight:800;margin:8px 0}
+  .price small{font-size:14px;color:var(--muted);font-weight:400}
+  .about p{color:var(--muted);max-width:760px;margin-bottom:14px;font-size:16px}
+  .about strong{color:var(--text)}
+  .contact{margin:20px 6vw 60px;padding:48px 6vw;text-align:center}
+  .contact .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  footer{text-align:center;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
   .reveal.show{opacity:1;transform:none}
-  @media(max-width:640px){nav .links{display:none}}
+  @media(max-width:640px){nav .links a{margin-left:14px;font-size:14px}nav .links a:nth-child(2){display:none}}
 </style>
 </head>
 <body>
-
-<div class="wrap">
 <nav>
   <div class="logo">&lt;Emani-Taqwa /&gt;</div>
   <div class="links">
-    <a href="#apps">Apps</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
+    <a href="#about">About</a><a href="#apps">Apps</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
     <a href="https://wa.me/8801956397716">Hire Me</a>
   </div>
 </nav>
@@ -60,26 +70,39 @@
 <header class="hero">
   <div class="prompt">Welcome to my portfolio</div>
   <h1>Md Alif<span>.</span><br>I build apps &amp; websites<span class="cursor"></span></h1>
-  <p>Assalamu alaikum. Developer from Bangladesh — Android apps, business websites and web systems that actually work for your business. Try my Daily Hisab app demo below.</p>
+  <p>Assalamu alaikum. I am a developer from Bangladesh building Android apps, business websites and web systems for clients worldwide — clean design, honest pricing, and work that actually helps your business grow.</p>
   <div class="cta">
-    <a class="btn glass" href="#apps">👀 See My Apps</a>
+    <a class="btn glass primary" href="#apps">See My Apps</a>
     <a class="btn glass" href="https://wa.me/8801956397716">Start a Project →</a>
   </div>
 </header>
+
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <p class="sub">A short introduction.</p>
+  <p>I am <strong>Md Alif</strong>, founder of <strong>Taqwa Agency</strong>, based in <strong>Bangladesh</strong> and working with clients around the world.</p>
+  <p>I build practical software for real businesses: Android apps for daily work, fast business websites that bring customers, WordPress sites, and digital marketing support. My focus is simple — premium look, smooth performance even on low-end phones, and clear communication from start to delivery.</p>
+  <p>Try my live app demo below. If you like it, I can build something similar for your business.</p>
+</section>
 
 <section id="apps">
   <h2>My Apps — Live Demo</h2>
   <p class="sub">Download the demo, use it yourself, then order an app like this for your business.</p>
   <div class="grid">
     <div class="card glass reveal">
-      <div class="icon">📒</div>
-      <h3>ডেইলি হিসাব — Daily Hisab</h3>
-      <p>Daily income &amp; expense, bazar list and baki hisab — fully in Bangla. No live server, no internet needed: all data stays safely in your own phone, with backup download &amp; import.</p>
-      <p>✨ Premium glass design &nbsp;·&nbsp; 📴 100% offline &nbsp;·&nbsp; 💾 Backup / restore</p>
-      <a class="btn glass dl" href="base.apk" download>⬇ Download Demo</a>
-      <a class="btn glass dl" href="https://wa.me/8801956397716?text=Assalamu%20alaikum%2C%20Daily%20Hisab%20app%20demo%20dekhechi.%20Amar%20jonno%20emon%20ekta%20app%20banate%20chai.">Order Similar App</a>
+      <span class="tag">ANDROID APP · LIVE DEMO</span>
+      <h3>Daily Hisab</h3>
+      <p>Daily income &amp; expense, bazar list and dues tracking. Fully offline — no live server, all data stays safely in the user's own phone, with backup download &amp; import and selectable themes.</p>
+      <p>Premium glass design · 100% offline · Backup / restore</p>
+      <a class="btn glass dl" href="base.apk" download>Download Demo</a>
+      <a class="btn glass dl" href="https://wa.me/8801956397716?text=Assalamu%20alaikum%2C%20I%20saw%20the%20Daily%20Hisab%20demo.%20I%20want%20a%20similar%20app%20for%20my%20business.">Order Similar App</a>
     </div>
-    <div class="card glass reveal"><div class="icon">🚧</div><h3>Next App — Coming Soon</h3><p>More useful apps for everyday people of Bangladesh are on the way, in sha Allah.</p><a class="btn glass dl" href="https://wa.me/8801956397716">Notify Me</a></div>
+    <div class="card glass reveal">
+      <span class="tag">COMING SOON</span>
+      <h3>Next App</h3>
+      <p>More useful apps for everyday people and small businesses are on the way, in sha Allah.</p>
+      <a class="btn glass dl" href="https://wa.me/8801956397716">Notify Me</a>
+    </div>
   </div>
 </section>
 
@@ -87,10 +110,10 @@
   <h2>Services</h2>
   <p class="sub">What I can build for you.</p>
   <div class="grid">
-    <div class="card glass reveal"><div class="icon">📱</div><h3>Android Apps</h3><p>Business apps with admin panel, Firebase database and Bangla UI.</p></div>
-    <div class="card glass reveal"><div class="icon">🌐</div><h3>Websites</h3><p>Fast business websites &amp; landing pages that bring customers.</p></div>
-    <div class="card glass reveal"><div class="icon">🛒</div><h3>Online Shops</h3><p>Product catalog, order system and WhatsApp ordering.</p></div>
-    <div class="card glass reveal"><div class="icon">⚙️</div><h3>Web Systems</h3><p>POS, stock, hisab — custom tools for your daily work.</p></div>
+    <div class="card glass reveal"><span class="tag">APP</span><h3>Android Apps</h3><p>Business apps with admin panel, database and clean, premium UI.</p></div>
+    <div class="card glass reveal"><span class="tag">WEB</span><h3>Websites</h3><p>Fast business websites &amp; landing pages that bring customers.</p></div>
+    <div class="card glass reveal"><span class="tag">SHOP</span><h3>Online Shops</h3><p>Product catalog, order system and WhatsApp ordering.</p></div>
+    <div class="card glass reveal"><span class="tag">SYSTEM</span><h3>Web Systems</h3><p>POS, stock and hisab — custom tools for your daily work.</p></div>
   </div>
 </section>
 
@@ -104,24 +127,25 @@
 
 <section id="pricing">
   <h2>Pricing</h2>
-  <p class="sub">Simple &amp; honest. Final price on WhatsApp.</p>
+  <p class="sub">Honest starting prices in USD. Final quote depends on your project — message me on WhatsApp for an exact price.</p>
   <div class="grid">
-    <div class="card glass reveal"><h3>Landing Page</h3><div class="price">৳3,000+</div><p>One page, mobile friendly, WhatsApp button.</p></div>
-    <div class="card glass reveal"><h3>Business Website</h3><div class="price">৳8,000+</div><p>Multi-page, contact form, Google Map.</p></div>
-    <div class="card glass reveal"><h3>Android App</h3><div class="price">Custom</div><p>With admin panel &amp; database.</p></div>
+    <div class="card glass reveal"><h3>Landing Page</h3><div class="price">$49<small>+</small></div><p>One page, mobile friendly, WhatsApp button, fast loading.</p></div>
+    <div class="card glass reveal"><h3>Business Website</h3><div class="price">$149<small>+</small></div><p>Multi-page website, contact form, Google Map, premium design.</p></div>
+    <div class="card glass reveal"><h3>Android App</h3><div class="price">Custom</div><p>With admin panel &amp; database. Quote on WhatsApp.</p></div>
   </div>
 </section>
 
 <div class="contact glass">
   <h2 style="text-align:center">Have a project?</h2>
-  <p style="color:var(--muted);margin:12px 0 26px">Message me on WhatsApp — reply within a few hours, in sha Allah.</p>
-  <a class="btn glass" href="https://wa.me/8801956397716">💬 Chat on WhatsApp</a>
+  <p style="color:var(--muted);margin:12px auto 24px;max-width:560px">Message me on WhatsApp or email — I usually reply within a few hours, in sha Allah.</p>
+  <div class="row">
+    <a class="btn glass primary" href="https://wa.me/8801956397716">WhatsApp: 01956397716</a>
+    <a class="btn glass" href="mailto:mynameismdalif@gmail.com">mynameismdalif@gmail.com</a>
+  </div>
 </div>
 
-<footer>© 2026 Md Alif · Taqwa Agency · Always trust in Allah 🤍</footer>
-</div>
+<footer>© 2026 Md Alif · Taqwa Agency · Always trust in Allah</footer>
 <script>
-  
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
