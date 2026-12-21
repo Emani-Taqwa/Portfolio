@@ -191,8 +191,8 @@ h1,h2,h3,.logo-text{font-family:'Share Tech Mono',monospace !important;letter-sp
 body>*{position:relative;z-index:1}
 
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-.hire{position:relative;isolation:isolate}
-.hire::before{content:'';position:absolute;inset:-3px;border-radius:999px;padding:3px;background:conic-gradient(from var(--ang),transparent 0 65%,#00ff88 80%,#00d4ff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hireSpin 2.2s linear infinite;z-index:-1}
+.hire,.contact-btns .btn{position:relative;isolation:isolate}
+.hire::before,.contact-btns .btn::before{content:'';position:absolute;inset:-3px;border-radius:999px;padding:3px;background:conic-gradient(from var(--ang),transparent 0 65%,#00ff88 80%,#00d4ff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hireSpin 2.2s linear infinite;z-index:-1}
 @keyframes hireSpin{to{--ang:360deg}}
 
 .puff{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(180,255,220,.25) 60%,transparent 70%);pointer-events:none;animation:puffUp 1.6s ease-out forwards;z-index:5}
@@ -359,9 +359,9 @@ body>*{position:relative;z-index:1}
   <h2>Have a project in mind?</h2>
   <p>Message me on WhatsApp or email — I usually reply within a few hours, in sha Allah.</p>
   <div class="row">
-    <a class="btn primary" href="https://wa.me/8801956397716">WhatsApp: 01956397716</a>
+    <div class="contact-btns"><a class="btn primary" href="https://wa.me/8801956397716">WhatsApp: 01956397716</a>
     <a class="btn" href="mailto:mynameismdalif@gmail.com">mynameismdalif@gmail.com</a>
-    <a class="btn" href="https://www.facebook.com/taqwaagency" target="_blank" rel="noopener">Facebook Page</a>
+    <a class="btn" href="https://www.facebook.com/taqwaagency" target="_blank" rel="noopener">Facebook Page</a></div>
   </div>
 </div>
 </div>
