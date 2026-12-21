@@ -189,6 +189,11 @@
 
 h1,h2,h3,.logo-text{font-family:'Share Tech Mono',monospace !important;letter-spacing:.5px}
 body>*{position:relative;z-index:1}
+
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.hire{position:relative;isolation:isolate}
+.hire::before{content:'';position:absolute;inset:-3px;border-radius:999px;padding:3px;background:conic-gradient(from var(--ang),transparent 0 65%,#00ff88 80%,#00d4ff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hireSpin 2.2s linear infinite;z-index:-1}
+@keyframes hireSpin{to{--ang:360deg}}
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
