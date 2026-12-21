@@ -522,11 +522,11 @@ body>*{position:relative;z-index:1}
 (function(){var el=document.getElementById('typeH1');if(!el)return;
 var parts=[{t:'Taqwa Agency'},{t:'.',c:'grad'},{br:1},{t:'We build '},{t:'apps & websites',c:'grad'},{t:' that grow your business.'}];
 var total=parts.reduce((a,p)=>a+(p.t?p.t.length:0),0);
-function render(n){var h='',left=n;for(var p of parts){if(p.br){if(left>0)h+='<br>';continue}var take=Math.max(0,Math.min(p.t.length,left));var txt=p.t.slice(0,take);h+=p.c?'<span class="grad">'+txt+'</span>':txt;left-=take}el.innerHTML=h+'<span id="caret" style="color:#00ff88">|</span>';if(dir<0&&n>0){var c=document.getElementById('caret');if(c){var r=c.getBoundingClientRect(),er=el.getBoundingClientRect();for(var k=0;k<3;k++){var p=document.createElement('span');p.className='puff';p.style.left=(r.left-er.left-k*7)+'px';p.style.top=(r.top-er.top+6+k*5)+'px';el.appendChild(p);setTimeout(()=>p.remove(),1650)}}}}
+function render(n){var h='',left=n;for(var p of parts){if(p.br){if(left>0)h+='<br>';continue}var take=Math.max(0,Math.min(p.t.length,left));var txt=p.t.slice(0,take);h+=p.c?'<span class="grad">'+txt+'</span>':txt;left-=take}el.innerHTML=h+'<span id="caret" style="color:#00ff88">|</span>';}}
 var i=0,dir=1;setInterval(function(){render(i);i+=dir;if(i>total){i=total;dir=-1;setTimeout(()=>{},0)}if(i<0){i=0;dir=1}},dir>0?70:35);
 // pause at ends via counter
 var pause=0;clearInterval();i=0;dir=1;
-setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=35}if(i<=0){i=0;dir=1;pause=12}},190);
+setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=35}if(i<=0){i=0;dir=1;pause=12}},260);
 })();
 </script>
 </body>
