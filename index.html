@@ -188,7 +188,6 @@
   @media(prefers-reduced-motion:reduce){.lb-zoom,.lb-from-right,.lb-from-left{animation:none}.lightbox{transition:none}}
 
 h1,h2,h3,.logo-text{font-family:'Share Tech Mono',monospace !important;letter-spacing:.5px}
-body>*{position:relative;z-index:1}
 
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 .hire,.contact-btns .btn{position:relative;isolation:isolate}
@@ -205,6 +204,11 @@ body>*{position:relative;z-index:1}
 .btn{transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px rgba(0,255,136,.25)}
 .btn:active{transform:scale(.97)}
+
+nav{z-index:100 !important}
+.mobile-menu{z-index:101 !important;background:#071a10 !important}
+.contact-btns{flex-wrap:nowrap !important;overflow-x:auto;padding:6px 2px;justify-content:flex-start}
+.contact-btns .btn{white-space:nowrap;flex:0 0 auto}
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
