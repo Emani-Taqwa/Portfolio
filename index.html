@@ -297,6 +297,40 @@ nav{z-index:100 !important}
   .ps-status{display:inline-flex;padding:4px 10px;border-radius:999px;border:1px solid rgba(125,255,196,.4);color:var(--mint);font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
   @media(max-width:680px){.admin-stats{grid-template-columns:repeat(2,1fr)}.stock-toolbar select,.admin-tools select{flex-basis:100%}.stock-body{padding:19px}}
   @media(prefers-reduced-motion:reduce){.stock-card,.ps-box{animation:none}.stock-card::before{display:none}.stock-badge i{animation:none}}
+
+  /* Page Stock compact horizontal cards */
+  .stock-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:14px}
+  .stock-card{flex-direction:row;border-radius:20px;min-height:218px}
+  .stock-card:hover{transform:translateY(-5px) scale(1.006)}
+  .stock-media{width:38%;max-width:230px;min-width:150px;aspect-ratio:auto;align-self:stretch}
+  .stock-media .stock-img{position:absolute;inset:0}
+  .stock-badge{top:10px;left:10px;padding:5px 9px;font-size:9.5px}
+  .stock-cat{display:none}
+  .stock-body{padding:16px 18px;min-width:0}
+  .stock-body h3{font-size:20px;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stock-meta{gap:6px;margin:0 0 9px}
+  .stock-meta span{font-size:11.5px;padding:4px 9px}
+  .stock-meta b{color:rgba(214,255,233,.72);font-weight:750}
+  .stock-desc{font-size:13.5px;line-height:1.5;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .stock-trust{gap:6px;margin:10px 0 11px;font-size:11px}
+  .stock-trust span{padding:4px 8px}
+  .stock-price-row{padding-top:10px}
+  .stock-price{font-size:25px}
+  .stock-actions{gap:8px}
+  .stock-actions .btn{flex:1 1 0;padding:10px 12px;font-size:13.5px;white-space:nowrap}
+  @media(max-width:680px){
+    .stock-grid{grid-template-columns:1fr;gap:12px}
+    .stock-card{min-height:196px;border-radius:18px}
+    .stock-media{width:36%;min-width:118px;max-width:160px}
+    .stock-body{padding:13px 14px}
+    .stock-body h3{font-size:18px}
+    .stock-meta span{font-size:10.5px;padding:3px 7px}
+    .stock-desc{font-size:12.5px;-webkit-line-clamp:2}
+    .stock-trust{display:none}
+    .stock-price{font-size:22px}
+    .stock-price-note{font-size:10.5px}
+    .stock-actions .btn{flex:1 1 0;padding:9px 8px;font-size:12.5px}
+  }
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -775,7 +809,7 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
       var img=safeUrl(p.imageUrl||p.image),msg='Assalamu alaikum, I want to buy this Facebook page: '+pageDetails(p),status=(p.status||'available').toLowerCase();
       return '<article class="stock-card" style="animation-delay:'+(i*90)+'ms">'+(img?'<div class="stock-media"><img class="stock-img" loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Facebook page')+'"><span class="stock-badge '+esc(status)+'"><i></i>'+esc(status)+'</span>'+(p.category?'<span class="stock-cat">'+esc(p.category)+'</span>':'')+'</div>':'')+
       '<div class="stock-body">'+(img?'':'<span class="tag">'+esc(status.toUpperCase())+'</span>')+'<h3>'+esc(p.name||'Facebook Page')+'</h3>'+
-      '<div class="stock-meta">'+[p.followers,p.category,p.reach].filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
+      '<div class="stock-meta">'+[['Followers',p.followers],['Category',p.category],['Reach',p.reach]].filter(function(x){return x[1]}).map(function(x){return '<span><b>'+x[0]+':</b> '+esc(x[1])+'</span>'}).join('')+'</div>'+
       '<p class="stock-desc">'+esc(p.description||'Contact me for full page details and recent insights.')+'</p>'+
       '<div class="stock-trust"><span>✓ Verified details</span><span>✓ Safe handover</span><span>✓ WhatsApp support</span></div>'+
       '<div class="stock-price-row"><div class="stock-price">'+esc(p.price||'Inbox')+'</div><div class="stock-price-note">'+(p.price?'Final price<br>details on WhatsApp':'Inbox for<br>price')+'</div></div>'+
