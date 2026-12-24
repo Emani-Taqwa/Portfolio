@@ -242,6 +242,61 @@ nav{z-index:100 !important}
   .ps-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.ps-tabs button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:999px;padding:10px 17px;cursor:pointer;font:inherit;font-weight:750}
   .ps-tabs button.active{background:linear-gradient(92deg,var(--green),#00c96f);color:#03240f}
   @media(max-width:680px){.ps-form{grid-template-columns:1fr}.stock-actions .btn{flex-basis:100%}}
+
+  /* Page Stock premium e-commerce upgrade */
+  .stock-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+  .stock-toolbar input,.stock-toolbar select{flex:1 1 220px;min-width:0;border:1px solid rgba(125,255,196,.28);border-radius:999px;background:rgba(255,255,255,.05);color:var(--text);padding:13px 18px;font:inherit;outline:none;backdrop-filter:blur(8px);transition:border-color .25s,box-shadow .25s,background .25s}
+  .stock-toolbar select{flex:0 1 190px}.stock-toolbar select option{background:#071a10}
+  .stock-toolbar input:focus,.stock-toolbar select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,255,136,.12),0 10px 30px rgba(0,0,0,.25);background:rgba(255,255,255,.075)}
+  .stock-grid{align-items:stretch}
+  @keyframes psCardIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes psPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,.45)}50%{box-shadow:0 0 0 6px rgba(0,255,136,0)}}
+  .stock-card{position:relative;display:flex;flex-direction:column;border-radius:24px;background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 55%,rgba(0,255,136,.045));box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);animation:psCardIn .65s cubic-bezier(.22,1,.36,1) both;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s}
+  .stock-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-130%);transition:transform .8s ease}
+  .stock-card::after{content:"";position:absolute;top:0;left:18px;right:18px;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--green),#00cfff,transparent);opacity:.75}
+  .stock-card:hover{transform:translateY(-9px) scale(1.012);border-color:rgba(125,255,196,.65);box-shadow:0 28px 60px rgba(0,0,0,.48),0 0 0 1px rgba(125,255,196,.12),0 18px 44px rgba(0,255,136,.14)}
+  .stock-card:hover::before{transform:translateX(130%)}
+  .stock-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#071a10;flex:none}
+  .stock-media::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(3,18,10,.72));pointer-events:none}
+  .stock-media .stock-img{width:100%;height:100%;aspect-ratio:auto;transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s}
+  .stock-card:hover .stock-img{transform:scale(1.09);filter:saturate(1.12) brightness(1.04)}
+  .stock-badge{position:absolute;z-index:3;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(3,30,17,.78);border:1px solid rgba(125,255,196,.55);color:#b9ffd9;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+  .stock-badge i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:psPulse 1.8s infinite}
+  .stock-badge.reserved{border-color:rgba(255,205,90,.65);color:#ffe2a0}.stock-badge.reserved i{background:#ffcd5a;animation:none}
+  .stock-badge.sold{border-color:rgba(255,120,120,.6);color:#ffc2c2}.stock-badge.sold i{background:#ff7878;animation:none}
+  .stock-cat{position:absolute;z-index:3;right:14px;bottom:12px;max-width:70%;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:750;backdrop-filter:blur(8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stock-body{display:flex;flex-direction:column;flex:1;padding:22px}
+  .stock-body h3{font-size:23px;line-height:1.2;letter-spacing:.01em}
+  .stock-meta span{background:rgba(0,255,136,.07);transition:transform .25s,border-color .25s}.stock-card:hover .stock-meta span{transform:translateY(-1px);border-color:rgba(125,255,196,.45)}
+  .stock-desc{line-height:1.65;white-space:pre-line}
+  .stock-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(125,255,196,.14)}
+  .stock-price{margin:0;font-size:31px;line-height:1;background:linear-gradient(92deg,#fff,#9dffcf 60%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stock-price-note{color:var(--muted);font-size:12px;font-weight:700;text-align:right}
+  .stock-trust{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px;color:var(--muted);font-size:12.5px;font-weight:700}
+  .stock-trust span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .stock-actions{margin-top:auto}.stock-actions .btn{border-radius:999px;position:relative;overflow:hidden}
+  .stock-actions .btn.primary{box-shadow:0 12px 28px rgba(0,255,136,.22)}
+  .ps-modal{background:rgba(1,8,5,.9);backdrop-filter:blur(7px)}
+  .ps-box{border-radius:28px;background:radial-gradient(700px 260px at 15% 0,rgba(0,255,136,.13),transparent 60%),linear-gradient(165deg,#0a2416,#06170e 65%);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(125,255,196,.08),0 20px 60px rgba(0,255,136,.08);animation:psCardIn .45s cubic-bezier(.22,1,.36,1) both}
+  .ps-close{transition:transform .25s,border-color .25s,background .25s}.ps-close:hover{transform:rotate(90deg);border-color:rgba(125,255,196,.6);background:rgba(0,255,136,.1)}
+  .ps-field input,.ps-field textarea,.ps-field select{border-radius:15px;transition:border-color .25s,box-shadow .25s,background .25s}
+  .ps-field input:focus,.ps-field textarea:focus,.ps-field select:focus{box-shadow:0 0 0 4px rgba(0,255,136,.11);background:rgba(255,255,255,.07)}
+  .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0 18px}
+  .admin-stat{position:relative;overflow:hidden;border:1px solid rgba(125,255,196,.22);border-radius:19px;padding:17px;background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:transform .3s,border-color .3s,box-shadow .3s}
+  .admin-stat::after{content:"";position:absolute;right:-24px;top:-24px;width:74px;height:74px;border-radius:50%;background:rgba(0,255,136,.13);filter:blur(4px)}
+  .admin-stat:hover{transform:translateY(-4px);border-color:rgba(125,255,196,.5);box-shadow:0 16px 36px rgba(0,0,0,.32),0 10px 28px rgba(0,255,136,.1)}
+  .admin-stat b{display:block;color:#fff;font-size:30px;line-height:1;margin-bottom:7px}.admin-stat span{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .admin-tools input,.admin-tools select{flex:1 1 210px;min-width:0;border:1px solid rgba(125,255,196,.26);border-radius:999px;background:rgba(255,255,255,.05);color:var(--text);padding:12px 16px;font:inherit;outline:none}
+  .admin-tools select{flex:0 1 180px}.admin-tools select option{background:#071a10}
+  .admin-tools input:focus,.admin-tools select:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,255,136,.11)}
+  .ps-tabs button{transition:transform .25s,border-color .25s,background .25s}.ps-tabs button:hover{transform:translateY(-2px);border-color:rgba(125,255,196,.5)}
+  .ps-item{border-radius:19px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.018));transition:transform .28s,border-color .28s,box-shadow .28s}
+  .ps-item:hover{transform:translateY(-3px);border-color:rgba(125,255,196,.42);box-shadow:0 16px 36px rgba(0,0,0,.28)}
+  .ps-mini{transition:transform .25s,border-color .25s,background .25s}.ps-mini:hover{transform:translateY(-2px);border-color:rgba(125,255,196,.55);background:rgba(0,255,136,.08)}
+  .ps-status{display:inline-flex;padding:4px 10px;border-radius:999px;border:1px solid rgba(125,255,196,.4);color:var(--mint);font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+  @media(max-width:680px){.admin-stats{grid-template-columns:repeat(2,1fr)}.stock-toolbar select,.admin-tools select{flex-basis:100%}.stock-body{padding:19px}}
+  @media(prefers-reduced-motion:reduce){.stock-card,.ps-box{animation:none}.stock-card::before{display:none}.stock-badge i{animation:none}}
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -406,6 +461,14 @@ nav{z-index:100 !important}
       <h2>Pages available for sale</h2>
       <p class="sub">Choose a page, place your order, or contact me directly on WhatsApp for full details.</p>
     </div>
+  </div>
+  <div class="stock-toolbar" role="search">
+    <input id="stockSearch" type="search" placeholder="Search pages by name, category or followers…" aria-label="Search pages">
+    <select id="stockFilter" aria-label="Filter pages by status">
+      <option value="all">All pages</option>
+      <option value="available">Available</option>
+      <option value="reserved">Reserved</option>
+    </select>
   </div>
   <div class="stock-grid" id="pageStockGrid">
     <div class="stock-empty">Loading available pages…</div>
@@ -615,6 +678,12 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
     </form>
 
     <div id="adminPanel" hidden>
+      <div class="admin-stats" aria-label="Page stock statistics">
+        <div class="admin-stat"><b id="statTotal">0</b><span>Total Pages</span></div>
+        <div class="admin-stat"><b id="statAvailable">0</b><span>Available</span></div>
+        <div class="admin-stat"><b id="statSold">0</b><span>Sold</span></div>
+        <div class="admin-stat"><b id="statOrders">0</b><span>Orders</span></div>
+      </div>
       <div class="ps-tabs">
         <button type="button" class="active" data-admin-tab="pages">Manage Pages</button>
         <button type="button" data-admin-tab="orders">Customer Orders</button>
@@ -639,11 +708,23 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
           <button class="btn" id="pageResetBtn" type="button" style="cursor:pointer;font-family:inherit">Clear / Cancel Edit</button>
         </form>
         <h3 style="color:#fff;margin-top:28px">Current stock</h3>
+        <div class="admin-tools" role="search">
+          <input id="adminSearch" type="search" placeholder="Search stock by name, category, followers or price…" aria-label="Search stock">
+          <select id="adminStatusFilter" aria-label="Filter stock by status">
+            <option value="all">All status</option>
+            <option value="available">Available</option>
+            <option value="reserved">Reserved</option>
+            <option value="sold">Sold</option>
+          </select>
+        </div>
         <div class="ps-list" id="adminPageList"><div class="ps-item">Loading pages…</div></div>
       </div>
 
       <div id="adminOrdersTab" hidden>
         <h3 style="color:#fff">Customer orders</h3>
+        <div class="admin-tools" role="search">
+          <input id="orderSearch" type="search" placeholder="Search orders by buyer, page, contact or status…" aria-label="Search orders">
+        </div>
         <div class="ps-list" id="adminOrderList"><div class="ps-item">Loading orders…</div></div>
       </div>
     </div>
@@ -667,7 +748,7 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
     appId:'1:89864199485:web:b2d390f17e5486469f7954'
   };
   var grid=document.getElementById('pageStockGrid');
-  var pages=[],selectedPage=null,db=null,ordersStarted=false;
+  var pages=[],orders=[],selectedPage=null,db=null,ordersStarted=false,stockQuery='',stockStatus='all',adminQuery='',adminStatus='all',orderQuery='';
   function $(id){return document.getElementById(id)}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function safeUrl(v){try{var u=new URL(String(v||''));return (u.protocol==='https:'||u.protocol==='http:')?u.href:''}catch(e){return ''}}
@@ -679,29 +760,61 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
   document.querySelectorAll('.ps-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeModal(m.id)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ps-modal.open').forEach(function(m){closeModal(m.id)})});
 
+  function matches(p,q){if(!q)return true;return [p.name,p.followers,p.category,p.reach,p.price,p.description,p.status].join(' ').toLowerCase().indexOf(q)>-1}
+  function updateStats(){
+    var total=$('statTotal');if(!total)return;
+    total.textContent=pages.length;
+    $('statAvailable').textContent=pages.filter(function(p){return (p.status||'available')==='available'}).length;
+    $('statSold').textContent=pages.filter(function(p){return p.status==='sold'}).length;
+    $('statOrders').textContent=orders.length;
+  }
   function renderPages(){
-    var visible=pages.filter(function(p){return p.status!=='sold'});
-    if(!visible.length){grid.innerHTML='<div class="stock-empty"><h3 style="color:#fff;margin-bottom:8px">No page in stock right now</h3><p>New pages will appear here soon, in sha Allah. You can also message me on WhatsApp.</p><p style="margin-top:16px"><a class="btn primary" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Assalamu alaikum, I want to know about your available Facebook pages.')+'" target="_blank" rel="noopener">Ask on WhatsApp</a></p></div>';}
-    else grid.innerHTML=visible.map(function(p){
-      var img=safeUrl(p.imageUrl||p.image),msg='Assalamu alaikum, I want to buy this Facebook page: '+pageDetails(p);
-      return '<article class="stock-card">'+(img?'<img class="stock-img" loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Facebook page')+'">':'')+
-      '<div class="stock-body"><span class="tag">'+esc((p.status||'available').toUpperCase())+'</span><h3>'+esc(p.name||'Facebook Page')+'</h3>'+
+    var visible=pages.filter(function(p){return p.status!=='sold'&&matches(p,stockQuery)&&(stockStatus==='all'||(p.status||'available')===stockStatus)});
+    if(!visible.length){grid.innerHTML='<div class="stock-empty"><h3 style="color:#fff;margin-bottom:8px">'+(pages.length?'No page matches your search':'No page in stock right now')+'</h3><p>'+(pages.length?'Try another keyword or clear the filter.':'New pages will appear here soon, in sha Allah. You can also message me on WhatsApp.')+'</p><p style="margin-top:16px"><a class="btn primary" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Assalamu alaikum, I want to know about your available Facebook pages.')+'" target="_blank" rel="noopener">Ask on WhatsApp</a></p></div>';}
+    else grid.innerHTML=visible.map(function(p,i){
+      var img=safeUrl(p.imageUrl||p.image),msg='Assalamu alaikum, I want to buy this Facebook page: '+pageDetails(p),status=(p.status||'available').toLowerCase();
+      return '<article class="stock-card" style="animation-delay:'+(i*90)+'ms">'+(img?'<div class="stock-media"><img class="stock-img" loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Facebook page')+'"><span class="stock-badge '+esc(status)+'"><i></i>'+esc(status)+'</span>'+(p.category?'<span class="stock-cat">'+esc(p.category)+'</span>':'')+'</div>':'')+
+      '<div class="stock-body">'+(img?'':'<span class="tag">'+esc(status.toUpperCase())+'</span>')+'<h3>'+esc(p.name||'Facebook Page')+'</h3>'+
       '<div class="stock-meta">'+[p.followers,p.category,p.reach].filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
       '<p class="stock-desc">'+esc(p.description||'Contact me for full page details and recent insights.')+'</p>'+
-      '<div class="stock-price">'+esc(p.price||'Inbox for price')+'</div><div class="stock-actions">'+
+      '<div class="stock-trust"><span>✓ Verified details</span><span>✓ Safe handover</span><span>✓ WhatsApp support</span></div>'+
+      '<div class="stock-price-row"><div class="stock-price">'+esc(p.price||'Inbox')+'</div><div class="stock-price-note">'+(p.price?'Final price<br>details on WhatsApp':'Inbox for<br>price')+'</div></div>'+
+      '<div class="stock-actions" style="margin-top:16px">'+
       '<button class="btn primary" type="button" data-buy="'+esc(p.id)+'">Buy Now</button>'+
       '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">Contact</a></div></div></article>';
     }).join('');
-    renderAdminPages();
+    updateStats();renderAdminPages();
   }
   function renderAdminPages(){
-    var box=$('adminPageList');if(!box)return;
-    box.innerHTML=pages.length?pages.map(function(p){
-      return '<div class="ps-item"><b>'+esc(p.name||'Facebook Page')+'</b><p>'+esc([p.followers,p.category,p.price,p.status||'available'].filter(Boolean).join(' · '))+'</p>'+
-      (safeUrl(p.imageUrl)?'<p><a target="_blank" rel="noopener" href="'+esc(safeUrl(p.imageUrl))+'">View image</a></p>':'')+
+    var box=$('adminPageList');if(!box)return;updateStats();
+    var visible=pages.filter(function(p){return matches(p,adminQuery)&&(adminStatus==='all'||(p.status||'available')===adminStatus)});
+    box.innerHTML=visible.length?visible.map(function(p){
+      var status=(p.status||'available').toLowerCase();
+      return '<div class="ps-item"><b>'+esc(p.name||'Facebook Page')+'</b> <span class="ps-status">'+esc(status)+'</span><p>'+esc([p.followers,p.category,p.reach,p.price].filter(Boolean).join(' · '))+'</p>'+
+      (p.description?'<p>'+esc(p.description)+'</p>':'')+
+      (safeUrl(p.imageUrl)?'<p><a target="_blank" rel="noopener" href="'+esc(safeUrl(p.imageUrl))+'">View image</a>'+(safeUrl(p.pageUrl)?' · <a target="_blank" rel="noopener" href="'+esc(safeUrl(p.pageUrl))+'">View Facebook page</a>':'')+'</p>':'')+
       '<div class="ps-item-actions"><button class="ps-mini" type="button" data-edit-page="'+esc(p.id)+'">Edit</button><button class="ps-mini danger" type="button" data-delete-page="'+esc(p.id)+'">Delete</button></div></div>';
-    }).join(''):'<div class="ps-item">No pages added yet.</div>';
+    }).join(''):'<div class="ps-item">'+(pages.length?'No stock matches your search/filter.':'No pages added yet.')+'</div>';
   }
+  function renderOrders(){
+    var box=$('adminOrderList');if(!box)return;updateStats();
+    var visible=orders.filter(function(o){return !orderQuery||[o.pageName,o.pagePrice,o.buyerName,o.contact,o.whatsapp,o.facebookProfile,o.note,o.status].join(' ').toLowerCase().indexOf(orderQuery)>-1});
+    box.innerHTML=visible.length?visible.map(function(o){
+      var fb=safeUrl(o.facebookProfile),wa=String(o.whatsapp||o.contact||'').replace(/[^0-9]/g,'');
+      if(wa.indexOf('0')===0)wa='88'+wa;
+      return '<div class="ps-item"><b>'+esc(o.pageName||'Page order')+'</b> · '+esc(o.pagePrice||'')+' <span class="ps-status">'+esc(o.status||'new')+'</span>'+
+      '<p><b>Buyer:</b> '+esc(o.buyerName||'')+'<br><b>Contact:</b> '+esc(o.contact||o.whatsapp||'')+
+      (fb?'<br><b>Facebook:</b> <a target="_blank" rel="noopener" href="'+esc(fb)+'">'+esc(o.facebookProfile)+'</a>':'')+
+      (o.note?'<br><b>Note:</b> '+esc(o.note):'')+'</p>'+
+      '<div class="ps-item-actions">'+(wa?'<a class="ps-mini" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'">WhatsApp Buyer</a>':'')+
+      '<button class="ps-mini danger" type="button" data-delete-order="'+esc(o.id)+'">Delete Order</button></div></div>';
+    }).join(''):'<div class="ps-item">'+(orders.length?'No orders match your search.':'No customer orders yet.')+'</div>';
+  }
+  if($('stockSearch'))$('stockSearch').addEventListener('input',function(){stockQuery=this.value.trim().toLowerCase();renderPages()});
+  if($('stockFilter'))$('stockFilter').addEventListener('change',function(){stockStatus=this.value;renderPages()});
+  if($('adminSearch'))$('adminSearch').addEventListener('input',function(){adminQuery=this.value.trim().toLowerCase();renderAdminPages()});
+  if($('adminStatusFilter'))$('adminStatusFilter').addEventListener('change',function(){adminStatus=this.value;renderAdminPages()});
+  if($('orderSearch'))$('orderSearch').addEventListener('input',function(){orderQuery=this.value.trim().toLowerCase();renderOrders()});
   grid.addEventListener('click',function(e){
     var b=e.target.closest('[data-buy]');if(!b)return;
     selectedPage=pages.find(function(p){return p.id===b.getAttribute('data-buy')});if(!selectedPage)return;
@@ -736,10 +849,10 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
   });
 
   function showAdmin(){
-    $('adminLoginForm').hidden=true;$('adminPanel').hidden=false;renderAdminPages();startOrders();
+    $('adminLoginForm').hidden=true;$('adminPanel').hidden=false;updateStats();renderAdminPages();renderOrders();startOrders();
   }
   function checkAdminHash(){
-    if(window.location.hash==='#taqwa-admin-9x7'){
+    if(window.location.hash==='#Akash'){
       openModal('adminModal');
       if(sessionStorage.getItem('taqwaPageAdmin')==='1')showAdmin();
     }
@@ -795,17 +908,8 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
   function startOrders(){
     if(ordersStarted)return;ordersStarted=true;
     db.collection('orders').onSnapshot(function(snap){
-      var orders=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return timeValue(b.createdAt)-timeValue(a.createdAt)});
-      $('adminOrderList').innerHTML=orders.length?orders.map(function(o){
-        var fb=safeUrl(o.facebookProfile),wa=String(o.whatsapp||o.contact||'').replace(/[^0-9]/g,'');
-        if(wa.indexOf('0')===0)wa='88'+wa;
-        return '<div class="ps-item"><b>'+esc(o.pageName||'Page order')+'</b> · '+esc(o.pagePrice||'')+
-        '<p><b>Buyer:</b> '+esc(o.buyerName||'')+'<br><b>Contact:</b> '+esc(o.contact||o.whatsapp||'')+
-        (fb?'<br><b>Facebook:</b> <a target="_blank" rel="noopener" href="'+esc(fb)+'">'+esc(o.facebookProfile)+'</a>':'')+
-        (o.note?'<br><b>Note:</b> '+esc(o.note):'')+'<br><b>Status:</b> '+esc(o.status||'new')+'</p>'+
-        '<div class="ps-item-actions">'+(wa?'<a class="ps-mini" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'">WhatsApp Buyer</a>':'')+
-        '<button class="ps-mini danger" type="button" data-delete-order="'+esc(o.id)+'">Delete Order</button></div></div>';
-      }).join(''):'<div class="ps-item">No customer orders yet.</div>';
+      orders=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return timeValue(b.createdAt)-timeValue(a.createdAt)});
+      renderOrders();
     },function(err){console.error(err);$('adminOrderList').innerHTML='<div class="ps-item">Could not load orders. Check Firestore rules for the orders collection.</div>';});
   }
   $('adminOrderList').addEventListener('click',function(e){
