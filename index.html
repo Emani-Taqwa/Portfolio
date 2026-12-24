@@ -406,7 +406,6 @@ nav{z-index:100 !important}
       <h2>Pages available for sale</h2>
       <p class="sub">Choose a page, place your order, or contact me directly on WhatsApp for full details.</p>
     </div>
-    <button class="admin-open" id="adminOpen" type="button">Admin Panel</button>
   </div>
   <div class="stock-grid" id="pageStockGrid">
     <div class="stock-empty">Loading available pages…</div>
@@ -657,7 +656,7 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
 (function(){
   'use strict';
   // Change this password before sharing the admin panel link publicly.
-  var ADMIN_PASSWORD='admin123';
+  var ADMIN_PASSWORD='@Akash1223#';
   var WHATSAPP_NUMBER='8801956397716';
   var firebaseConfig={
     apiKey:'AIzaSyDNt5Go3V7JBS-w63m3J2whrTwSjlgD5yU',
@@ -739,10 +738,14 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
   function showAdmin(){
     $('adminLoginForm').hidden=true;$('adminPanel').hidden=false;renderAdminPages();startOrders();
   }
-  $('adminOpen').addEventListener('click',function(){
-    openModal('adminModal');
-    if(sessionStorage.getItem('taqwaPageAdmin')==='1')showAdmin();
-  });
+  function checkAdminHash(){
+    if(window.location.hash==='#taqwa-admin-9x7'){
+      openModal('adminModal');
+      if(sessionStorage.getItem('taqwaPageAdmin')==='1')showAdmin();
+    }
+  }
+  window.addEventListener('hashchange',checkAdminHash);
+  checkAdminHash();
   $('adminLoginForm').addEventListener('submit',function(e){
     e.preventDefault();
     if($('adminPassword').value===ADMIN_PASSWORD){sessionStorage.setItem('taqwaPageAdmin','1');$('adminPassword').value='';showAdmin();}
