@@ -298,39 +298,45 @@ nav{z-index:100 !important}
   @media(max-width:680px){.admin-stats{grid-template-columns:repeat(2,1fr)}.stock-toolbar select,.admin-tools select{flex-basis:100%}.stock-body{padding:19px}}
   @media(prefers-reduced-motion:reduce){.stock-card,.ps-box{animation:none}.stock-card::before{display:none}.stock-badge i{animation:none}}
 
-  /* Page Stock compact horizontal cards */
-  .stock-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:14px}
-  .stock-card{flex-direction:row;border-radius:20px;min-height:218px}
-  .stock-card:hover{transform:translateY(-5px) scale(1.006)}
-  .stock-media{width:38%;max-width:230px;min-width:150px;aspect-ratio:auto;align-self:stretch}
-  .stock-media .stock-img{position:absolute;inset:0}
-  .stock-badge{top:10px;left:10px;padding:5px 9px;font-size:9.5px}
-  .stock-cat{display:none}
-  .stock-body{padding:16px 18px;min-width:0}
-  .stock-body h3{font-size:20px;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stock-meta{gap:6px;margin:0 0 9px}
-  .stock-meta span{font-size:11.5px;padding:4px 9px}
-  .stock-meta b{color:rgba(214,255,233,.72);font-weight:750}
-  .stock-desc{font-size:13.5px;line-height:1.5;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .stock-trust{gap:6px;margin:10px 0 11px;font-size:11px}
-  .stock-trust span{padding:4px 8px}
-  .stock-price-row{padding-top:10px}
-  .stock-price{font-size:25px}
-  .stock-actions{gap:8px}
-  .stock-actions .btn{flex:1 1 0;padding:10px 12px;font-size:13.5px;white-space:nowrap}
+
+  /* Page Stock medium cards with details modal */
+  .stock-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),430px));justify-content:center;gap:22px}
+  .stock-card{flex-direction:column;border-radius:26px;min-height:0;width:100%}
+  .stock-card:hover{transform:translateY(-7px) scale(1.008)}
+  .stock-media{width:100%;max-width:none;min-width:0;aspect-ratio:4/3;align-self:auto;background:radial-gradient(500px 220px at 50% 0,rgba(0,255,136,.14),transparent 65%),#04140b}
+  .stock-media .stock-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:6px}
+  .stock-card:hover .stock-img{transform:scale(1.025)}
+  .stock-badge{top:14px;left:14px;padding:7px 12px;font-size:11px}
+  .stock-cat{display:block}
+  .stock-body{padding:20px 22px 22px;min-width:0}
+  .stock-body h3{font-size:25px;line-height:1.2;margin:0 0 14px;white-space:normal;overflow:visible}
+  .stock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+  .stock-stat{border:1px solid rgba(125,255,196,.22);border-radius:16px;padding:11px 8px;text-align:center;background:linear-gradient(160deg,rgba(0,255,136,.09),rgba(255,255,255,.025));transition:transform .25s,border-color .25s}
+  .stock-card:hover .stock-stat{transform:translateY(-2px);border-color:rgba(125,255,196,.45)}
+  .stock-stat small{display:block;color:var(--muted);font-size:10.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+  .stock-stat b{display:block;color:#fff;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+  .stock-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+  .stock-actions .btn{padding:13px 12px;font-size:15px;white-space:nowrap;cursor:pointer;font-family:inherit;text-align:center}
+  .stock-actions .stock-details-btn{grid-column:1/-1;background:rgba(0,255,136,.07);border:1px solid rgba(125,255,196,.4);color:var(--mint)}
+  .stock-actions .stock-details-btn:hover{background:rgba(0,255,136,.14);color:#fff}
+  .details-media{border:1px solid rgba(125,255,196,.25);border-radius:20px;overflow:hidden;background:#04140b;margin-bottom:18px}
+  .details-media img{width:100%;max-height:420px;object-fit:contain;display:block}
+  .details-desc{color:var(--text);font-size:16px;line-height:1.75;white-space:pre-line;margin:6px 0 16px}
+  .details-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:16px 0;border-top:1px solid rgba(125,255,196,.16);border-bottom:1px solid rgba(125,255,196,.16);margin-bottom:16px}
+  .details-price{font-size:36px;font-weight:850;line-height:1;background:linear-gradient(92deg,#fff,#9dffcf 60%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .details-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .details-actions .btn{padding:14px 12px;font-size:15.5px;cursor:pointer;font-family:inherit;text-align:center}
   @media(max-width:680px){
-    .stock-grid{grid-template-columns:1fr;gap:12px}
-    .stock-card{min-height:196px;border-radius:18px}
-    .stock-media{width:36%;min-width:118px;max-width:160px}
-    .stock-body{padding:13px 14px}
-    .stock-body h3{font-size:18px}
-    .stock-meta span{font-size:10.5px;padding:3px 7px}
-    .stock-desc{font-size:12.5px;-webkit-line-clamp:2}
-    .stock-trust{display:none}
-    .stock-price{font-size:22px}
-    .stock-price-note{font-size:10.5px}
-    .stock-actions .btn{flex:1 1 0;padding:9px 8px;font-size:12.5px}
+    .stock-grid{grid-template-columns:minmax(0,430px);gap:18px}
+    .stock-card{border-radius:22px;min-height:0}
+    .stock-media{width:100%;min-width:0;max-width:none;aspect-ratio:4/3}
+    .stock-body{padding:18px}
+    .stock-body h3{font-size:23px}
+    .stock-stat b{font-size:15.5px}
+    .stock-actions .btn{flex:none;padding:12px 10px;font-size:14.5px}
+    .details-actions{grid-template-columns:1fr 1fr}
   }
+
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -685,6 +691,22 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
 })();
 </script>
 
+<div class="ps-modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+  <div class="ps-box small">
+    <div class="ps-top"><div><span class="label">Page Details</span><h2 id="detailsTitle">Facebook Page</h2></div>
+    <button class="ps-close" type="button" data-close="detailsModal" aria-label="Close">×</button></div>
+    <div class="details-media" id="detailsMedia" hidden><img id="detailsImg" alt="Facebook page preview"></div>
+    <div class="stock-stats" id="detailsStats"></div>
+    <p class="details-desc" id="detailsDesc"></p>
+    <div class="stock-trust"><span>✓ Verified details</span><span>✓ Safe handover</span><span>✓ WhatsApp support</span></div>
+    <div class="details-price-row"><div class="details-price" id="detailsPrice"></div><div class="stock-price-note" id="detailsPriceNote"></div></div>
+    <div class="details-actions">
+      <button class="btn primary" type="button" id="detailsBuy">Buy Now</button>
+      <a class="btn" id="detailsContact" target="_blank" rel="noopener" href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
 <div class="ps-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
   <div class="ps-box small">
     <div class="ps-top"><div><span class="label">Page Order</span><h2 id="orderTitle">Buy this page</h2><p class="sub" id="orderPageDetails" style="margin:8px 0 0"></p></div>
@@ -809,11 +831,9 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
       var img=safeUrl(p.imageUrl||p.image),msg='Assalamu alaikum, I want to buy this Facebook page: '+pageDetails(p),status=(p.status||'available').toLowerCase();
       return '<article class="stock-card" style="animation-delay:'+(i*90)+'ms">'+(img?'<div class="stock-media"><img class="stock-img" loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Facebook page')+'"><span class="stock-badge '+esc(status)+'"><i></i>'+esc(status)+'</span>'+(p.category?'<span class="stock-cat">'+esc(p.category)+'</span>':'')+'</div>':'')+
       '<div class="stock-body">'+(img?'':'<span class="tag">'+esc(status.toUpperCase())+'</span>')+'<h3>'+esc(p.name||'Facebook Page')+'</h3>'+
-      '<div class="stock-meta">'+[['Followers',p.followers],['Category',p.category],['Reach',p.reach]].filter(function(x){return x[1]}).map(function(x){return '<span><b>'+x[0]+':</b> '+esc(x[1])+'</span>'}).join('')+'</div>'+
-      '<p class="stock-desc">'+esc(p.description||'Contact me for full page details and recent insights.')+'</p>'+
-      '<div class="stock-trust"><span>✓ Verified details</span><span>✓ Safe handover</span><span>✓ WhatsApp support</span></div>'+
-      '<div class="stock-price-row"><div class="stock-price">'+esc(p.price||'Inbox')+'</div><div class="stock-price-note">'+(p.price?'Final price<br>details on WhatsApp':'Inbox for<br>price')+'</div></div>'+
-      '<div class="stock-actions" style="margin-top:16px">'+
+      '<div class="stock-stats">'+[['Followers',p.followers],['Reach',p.reach],['Category',p.category]].map(function(x){return '<div class="stock-stat"><small>'+x[0]+'</small><b>'+esc(x[1]||'—')+'</b></div>'}).join('')+'</div>'+
+      '<div class="stock-actions">'+
+      '<button class="btn stock-details-btn" type="button" data-details="'+esc(p.id)+'">View Details</button>'+
       '<button class="btn primary" type="button" data-buy="'+esc(p.id)+'">Buy Now</button>'+
       '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">Contact</a></div></div></article>';
     }).join('');
@@ -849,13 +869,31 @@ setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(
   if($('adminSearch'))$('adminSearch').addEventListener('input',function(){adminQuery=this.value.trim().toLowerCase();renderAdminPages()});
   if($('adminStatusFilter'))$('adminStatusFilter').addEventListener('change',function(){adminStatus=this.value;renderAdminPages()});
   if($('orderSearch'))$('orderSearch').addEventListener('input',function(){orderQuery=this.value.trim().toLowerCase();renderOrders()});
-  grid.addEventListener('click',function(e){
-    var b=e.target.closest('[data-buy]');if(!b)return;
-    selectedPage=pages.find(function(p){return p.id===b.getAttribute('data-buy')});if(!selectedPage)return;
+  function openOrder(p){
+    selectedPage=p;if(!selectedPage)return;
     $('orderTitle').textContent='Buy: '+(selectedPage.name||'Facebook Page');
     $('orderPageDetails').textContent=pageDetails(selectedPage);
     $('orderMsg').textContent='';$('orderMsg').className='ps-msg full';openModal('orderModal');
+  }
+  function openDetails(p){
+    selectedPage=p;if(!p)return;
+    var img=safeUrl(p.imageUrl||p.image);
+    $('detailsTitle').textContent=p.name||'Facebook Page';
+    $('detailsMedia').hidden=!img;if(img)$('detailsImg').src=img;
+    $('detailsStats').innerHTML=[['Followers',p.followers],['Reach',p.reach],['Category',p.category]].map(function(x){return '<div class="stock-stat"><small>'+x[0]+'</small><b>'+esc(x[1]||'—')+'</b></div>'}).join('');
+    $('detailsDesc').textContent=p.description||'Contact me for full page details and recent insights.';
+    $('detailsPrice').textContent=p.price||'Inbox';
+    $('detailsPriceNote').innerHTML=p.price?'Final price<br>details on WhatsApp':'Inbox for<br>price';
+    $('detailsContact').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Assalamu alaikum, I want to buy this Facebook page: '+pageDetails(p));
+    openModal('detailsModal');
+  }
+  grid.addEventListener('click',function(e){
+    var d=e.target.closest('[data-details]');
+    if(d){openDetails(pages.find(function(p){return p.id===d.getAttribute('data-details')}));return}
+    var b=e.target.closest('[data-buy]');if(!b)return;
+    openOrder(pages.find(function(p){return p.id===b.getAttribute('data-buy')}));
   });
+  $('detailsBuy').addEventListener('click',function(){closeModal('detailsModal');openOrder(selectedPage)});
 
   if(!window.firebase){grid.innerHTML='<div class="stock-empty">Page stock could not load. Please refresh or contact me on WhatsApp.</div>';return}
   firebase.initializeApp(firebaseConfig);db=firebase.firestore();
