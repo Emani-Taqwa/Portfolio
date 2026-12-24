@@ -212,6 +212,36 @@ nav{z-index:100 !important}
 
 .contact-btns{flex-wrap:wrap !important;overflow:visible;justify-content:center;gap:8px;max-width:100%}
 .contact-btns .btn{padding:9px 14px !important;font-size:13px}
+
+  /* Page Stock */
+  .stock-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+  .stock-card{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));transition:transform .25s,border-color .25s}
+  .stock-card:hover{transform:translateY(-4px);border-color:rgba(125,255,196,.45)}
+  .stock-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#071a10}
+  .stock-body{padding:22px}.stock-body h3{color:#fff;font-size:21px;margin:2px 0 7px}
+  .stock-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stock-meta span{font-size:12px;font-weight:700;color:var(--mint);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .stock-desc{color:var(--muted);font-size:14.5px;min-height:44px}.stock-price{font-size:27px;font-weight:850;color:#fff;margin:12px 0}
+  .stock-actions{display:flex;gap:10px;flex-wrap:wrap}.stock-actions .btn{flex:1;text-align:center;padding:12px 14px;font-size:14.5px;cursor:pointer;font-family:inherit}
+  .stock-empty{border:1px dashed rgba(125,255,196,.35);border-radius:var(--radius);padding:34px 22px;text-align:center;color:var(--muted)}
+  .admin-open{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:700}
+  .admin-open:hover{color:#fff;border-color:rgba(125,255,196,.5)}
+  .ps-modal{position:fixed;inset:0;z-index:200;background:rgba(2,10,6,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:22px 14px}
+  .ps-modal.open{display:flex}.ps-box{width:min(920px,100%);margin:auto;border:1px solid rgba(125,255,196,.32);border-radius:24px;background:#071a10;padding:clamp(20px,4vw,34px);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .ps-box.small{width:min(540px,100%)}.ps-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+  .ps-close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:20px;cursor:pointer;flex:none}
+  .ps-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ps-form .full{grid-column:1/-1}
+  .ps-field label{display:block;font-size:13px;font-weight:750;color:var(--mint);margin-bottom:6px}
+  .ps-field input,.ps-field textarea,.ps-field select{width:100%;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.045);color:var(--text);padding:12px 13px;font:inherit;outline:none}
+  .ps-field select option{background:#071a10}.ps-field input:focus,.ps-field textarea:focus,.ps-field select:focus{border-color:var(--green)}
+  .ps-msg{min-height:24px;margin:12px 0;color:var(--mint);font-size:14px}.ps-msg.error{color:#ffb4b4}
+  .ps-list{display:grid;gap:11px;margin-top:14px}.ps-item{border:1px solid var(--line);border-radius:16px;padding:15px;background:rgba(255,255,255,.03);overflow-wrap:anywhere}
+  .ps-item b{color:#fff}.ps-item p{color:var(--muted);font-size:14px;margin:4px 0}.ps-item a{color:var(--mint)}
+  .ps-item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ps-mini{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:700}
+  .ps-mini.danger{color:#ffb4b4}.ps-preview{width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:none;margin-top:8px}
+  .ps-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.ps-tabs button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:999px;padding:10px 17px;cursor:pointer;font:inherit;font-weight:750}
+  .ps-tabs button.active{background:linear-gradient(92deg,var(--green),#00c96f);color:#03240f}
+  @media(max-width:680px){.ps-form{grid-template-columns:1fr}.stock-actions .btn{flex-basis:100%}}
 </style>
 <meta property="og:image" content="https://taqwa-agency.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -223,7 +253,7 @@ nav{z-index:100 !important}
 <nav>
   <div class="logo"><img src="data:image/jpeg;base64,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" alt="Taqwa Agency logo" width="40" height="40"><span>Taqwa<b> Agency</b></span></div>
   <div class="links">
-    <a href="#about">About</a><a href="#apps">Apps</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
+    <a href="#about">About</a><a href="#apps">Apps</a><a href="#page-stock">Page Stock</a><a href="#services">Services</a><a href="#pricing">Pricing</a>
     <a class="hire" href="https://wa.me/8801956397716">Hire Me</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -232,6 +262,7 @@ nav{z-index:100 !important}
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about">About</a>
     <a href="#apps">Apps</a>
+    <a href="#page-stock">Page Stock</a>
     <a href="#services">Services</a>
     <a href="#pricing">Pricing</a>
   </div>
@@ -364,6 +395,21 @@ nav{z-index:100 !important}
     <div class="card reveal"><span class="tag">LANDING PAGE</span><div class="price">$49<small>+</small></div><p>One page, mobile friendly, WhatsApp button, fast loading.</p></div>
     <div class="card reveal popular"><span class="tag">BUSINESS WEBSITE</span><div class="price">$149<small>+</small></div><p>Multi-page website, contact form, Google Map, premium design.</p></div>
     <div class="card reveal"><span class="tag">ANDROID APP</span><div class="price">Custom</div><p>With admin panel &amp; database. Quote on WhatsApp.</p></div>
+  </div>
+</section>
+
+
+<section id="page-stock">
+  <div class="stock-head">
+    <div>
+      <span class="label">Facebook Page Stock</span>
+      <h2>Pages available for sale</h2>
+      <p class="sub">Choose a page, place your order, or contact me directly on WhatsApp for full details.</p>
+    </div>
+    <button class="admin-open" id="adminOpen" type="button">Admin Panel</button>
+  </div>
+  <div class="stock-grid" id="pageStockGrid">
+    <div class="stock-empty">Loading available pages…</div>
   </div>
 </section>
 
@@ -540,6 +586,229 @@ var total=parts.reduce(function(a,p){return a+(p.t?p.t.length:0)},0);
 function render(n){var h='',left=n;parts.forEach(function(p){if(p.br){if(left>0)h+='<br>';return}var take=Math.max(0,Math.min(p.t.length,left));var txt=p.t.slice(0,take);h+=p.c?'<span class="grad">'+txt+'</span>':txt;left-=take});el.innerHTML=h+'<span style="color:#00ff88">|</span>'}
 var i=0,dir=1,pause=0;
 setInterval(function(){if(pause>0){pause--;render(i);return}render(i);i+=dir;if(i>=total){i=total;dir=-1;pause=0}if(i<=0){i=0;dir=1;pause=0}},120);
+})();
+</script>
+
+<div class="ps-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+  <div class="ps-box small">
+    <div class="ps-top"><div><span class="label">Page Order</span><h2 id="orderTitle">Buy this page</h2><p class="sub" id="orderPageDetails" style="margin:8px 0 0"></p></div>
+    <button class="ps-close" type="button" data-close="orderModal" aria-label="Close">×</button></div>
+    <form id="orderForm" class="ps-form">
+      <div class="ps-field full"><label for="buyerName">Your name *</label><input id="buyerName" required maxlength="100" autocomplete="name" placeholder="Your full name"></div>
+      <div class="ps-field full"><label for="buyerContact">WhatsApp / contact number *</label><input id="buyerContact" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      <div class="ps-field full"><label for="buyerFacebook">Facebook profile link *</label><input id="buyerFacebook" required maxlength="300" type="url" placeholder="https://www.facebook.com/yourprofile"></div>
+      <div class="ps-field full"><label for="buyerNote">Note (optional)</label><textarea id="buyerNote" rows="3" maxlength="500" placeholder="Anything you want to tell me"></textarea></div>
+      <div class="ps-msg full" id="orderMsg" aria-live="polite"></div>
+      <button class="btn primary full" id="orderSubmit" type="submit" style="cursor:pointer;font-family:inherit">Submit Order</button>
+    </form>
+  </div>
+</div>
+
+<div class="ps-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="ps-box">
+    <div class="ps-top"><div><span class="label">Taqwa Agency</span><h2 id="adminTitle">Page Stock Admin</h2></div>
+    <button class="ps-close" type="button" data-close="adminModal" aria-label="Close">×</button></div>
+
+    <form id="adminLoginForm" class="ps-form">
+      <div class="ps-field full"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Enter admin password"></div>
+      <div class="ps-msg full" id="adminLoginMsg" aria-live="polite"></div>
+      <button class="btn primary full" type="submit" style="cursor:pointer;font-family:inherit">Login</button>
+    </form>
+
+    <div id="adminPanel" hidden>
+      <div class="ps-tabs">
+        <button type="button" class="active" data-admin-tab="pages">Manage Pages</button>
+        <button type="button" data-admin-tab="orders">Customer Orders</button>
+        <button type="button" id="adminLogout">Logout</button>
+      </div>
+
+      <div id="adminPagesTab">
+        <h3 id="pageFormTitle" style="color:#fff;margin-bottom:14px">Add a page to stock</h3>
+        <form id="pageForm" class="ps-form">
+          <input type="hidden" id="editPageId">
+          <div class="ps-field"><label for="pageName">Page name *</label><input id="pageName" required maxlength="120" placeholder="Masallah"></div>
+          <div class="ps-field"><label for="pageFollowers">Followers</label><input id="pageFollowers" maxlength="50" placeholder="13K followers"></div>
+          <div class="ps-field"><label for="pageCategory">Category</label><input id="pageCategory" maxlength="80" placeholder="Islamic / Digital creator"></div>
+          <div class="ps-field"><label for="pagePrice">Price *</label><input id="pagePrice" required maxlength="50" placeholder="৳5,000"></div>
+          <div class="ps-field full"><label for="pageImageUrl">Image URL (GitHub raw URL) *</label><input id="pageImageUrl" required type="url" maxlength="1000" placeholder="https://raw.githubusercontent.com/OWNER/REPO/main/page.jpg"><img class="ps-preview" id="pageImagePreview" alt="Page image preview"></div>
+          <div class="ps-field full"><label for="pageUrl">Facebook page link</label><input id="pageUrl" type="url" maxlength="500" placeholder="https://www.facebook.com/..."></div>
+          <div class="ps-field"><label for="pageStatus">Status</label><select id="pageStatus"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></div>
+          <div class="ps-field"><label for="pageReach">Reach / views</label><input id="pageReach" maxlength="80" placeholder="243K views in 30 days"></div>
+          <div class="ps-field full"><label for="pageDescription">Description</label><textarea id="pageDescription" rows="3" maxlength="800" placeholder="Page details, engagement, monetization status..."></textarea></div>
+          <div class="ps-msg full" id="pageFormMsg" aria-live="polite"></div>
+          <button class="btn primary" id="pageSaveBtn" type="submit" style="cursor:pointer;font-family:inherit">Add Page</button>
+          <button class="btn" id="pageResetBtn" type="button" style="cursor:pointer;font-family:inherit">Clear / Cancel Edit</button>
+        </form>
+        <h3 style="color:#fff;margin-top:28px">Current stock</h3>
+        <div class="ps-list" id="adminPageList"><div class="ps-item">Loading pages…</div></div>
+      </div>
+
+      <div id="adminOrdersTab" hidden>
+        <h3 style="color:#fff">Customer orders</h3>
+        <div class="ps-list" id="adminOrderList"><div class="ps-item">Loading orders…</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script id="pageStockScript">
+(function(){
+  'use strict';
+  // Change this password before sharing the admin panel link publicly.
+  var ADMIN_PASSWORD='admin123';
+  var WHATSAPP_NUMBER='8801956397716';
+  var firebaseConfig={
+    apiKey:'AIzaSyDNt5Go3V7JBS-w63m3J2whrTwSjlgD5yU',
+    authDomain:'taqwa-agency.firebaseapp.com',
+    projectId:'taqwa-agency',
+    storageBucket:'taqwa-agency.firebasestorage.app',
+    messagingSenderId:'89864199485',
+    appId:'1:89864199485:web:b2d390f17e5486469f7954'
+  };
+  var grid=document.getElementById('pageStockGrid');
+  var pages=[],selectedPage=null,db=null,ordersStarted=false;
+  function $(id){return document.getElementById(id)}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function safeUrl(v){try{var u=new URL(String(v||''));return (u.protocol==='https:'||u.protocol==='http:')?u.href:''}catch(e){return ''}}
+  function timeValue(v){if(!v)return 0;if(v.toMillis)return v.toMillis();if(v.seconds)return v.seconds*1000;var n=Date.parse(v);return isNaN(n)?0:n}
+  function pageDetails(p){return [p.name,p.followers,p.category,p.reach,p.price?'Price: '+p.price:'',p.pageUrl].filter(Boolean).join(' | ')}
+  function openModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
+  function closeModal(id){$(id).classList.remove('open');document.body.style.overflow=''}
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){closeModal(b.getAttribute('data-close'))})});
+  document.querySelectorAll('.ps-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeModal(m.id)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ps-modal.open').forEach(function(m){closeModal(m.id)})});
+
+  function renderPages(){
+    var visible=pages.filter(function(p){return p.status!=='sold'});
+    if(!visible.length){grid.innerHTML='<div class="stock-empty"><h3 style="color:#fff;margin-bottom:8px">No page in stock right now</h3><p>New pages will appear here soon, in sha Allah. You can also message me on WhatsApp.</p><p style="margin-top:16px"><a class="btn primary" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Assalamu alaikum, I want to know about your available Facebook pages.')+'" target="_blank" rel="noopener">Ask on WhatsApp</a></p></div>';}
+    else grid.innerHTML=visible.map(function(p){
+      var img=safeUrl(p.imageUrl||p.image),msg='Assalamu alaikum, I want to buy this Facebook page: '+pageDetails(p);
+      return '<article class="stock-card">'+(img?'<img class="stock-img" loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name||'Facebook page')+'">':'')+
+      '<div class="stock-body"><span class="tag">'+esc((p.status||'available').toUpperCase())+'</span><h3>'+esc(p.name||'Facebook Page')+'</h3>'+
+      '<div class="stock-meta">'+[p.followers,p.category,p.reach].filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
+      '<p class="stock-desc">'+esc(p.description||'Contact me for full page details and recent insights.')+'</p>'+
+      '<div class="stock-price">'+esc(p.price||'Inbox for price')+'</div><div class="stock-actions">'+
+      '<button class="btn primary" type="button" data-buy="'+esc(p.id)+'">Buy Now</button>'+
+      '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg)+'">Contact</a></div></div></article>';
+    }).join('');
+    renderAdminPages();
+  }
+  function renderAdminPages(){
+    var box=$('adminPageList');if(!box)return;
+    box.innerHTML=pages.length?pages.map(function(p){
+      return '<div class="ps-item"><b>'+esc(p.name||'Facebook Page')+'</b><p>'+esc([p.followers,p.category,p.price,p.status||'available'].filter(Boolean).join(' · '))+'</p>'+
+      (safeUrl(p.imageUrl)?'<p><a target="_blank" rel="noopener" href="'+esc(safeUrl(p.imageUrl))+'">View image</a></p>':'')+
+      '<div class="ps-item-actions"><button class="ps-mini" type="button" data-edit-page="'+esc(p.id)+'">Edit</button><button class="ps-mini danger" type="button" data-delete-page="'+esc(p.id)+'">Delete</button></div></div>';
+    }).join(''):'<div class="ps-item">No pages added yet.</div>';
+  }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-buy]');if(!b)return;
+    selectedPage=pages.find(function(p){return p.id===b.getAttribute('data-buy')});if(!selectedPage)return;
+    $('orderTitle').textContent='Buy: '+(selectedPage.name||'Facebook Page');
+    $('orderPageDetails').textContent=pageDetails(selectedPage);
+    $('orderMsg').textContent='';$('orderMsg').className='ps-msg full';openModal('orderModal');
+  });
+
+  if(!window.firebase){grid.innerHTML='<div class="stock-empty">Page stock could not load. Please refresh or contact me on WhatsApp.</div>';return}
+  firebase.initializeApp(firebaseConfig);db=firebase.firestore();
+  db.collection('pages').onSnapshot(function(snap){
+    pages=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return timeValue(b.createdAt)-timeValue(a.createdAt)});
+    renderPages();
+  },function(err){
+    console.error(err);grid.innerHTML='<div class="stock-empty">Page stock is not available right now. Please contact me on WhatsApp.</div>';
+    $('adminPageList').innerHTML='<div class="ps-item">Could not load pages. Check Firestore rules for the pages collection.</div>';
+  });
+
+  $('orderForm').addEventListener('submit',function(e){
+    e.preventDefault();if(!selectedPage)return;
+    var btn=$('orderSubmit'),msg=$('orderMsg');btn.disabled=true;btn.textContent='Submitting…';msg.className='ps-msg full';msg.textContent='';
+    db.collection('orders').add({
+      pageId:selectedPage.id,pageName:selectedPage.name||'',pagePrice:selectedPage.price||'',pageUrl:selectedPage.pageUrl||'',
+      buyerName:$('buyerName').value.trim(),contact:$('buyerContact').value.trim(),whatsapp:$('buyerContact').value.trim(),
+      facebookProfile:$('buyerFacebook').value.trim(),note:$('buyerNote').value.trim(),status:'new',
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){
+      msg.textContent='Order submitted successfully. I will contact you soon, in sha Allah.';
+      e.target.reset();setTimeout(function(){closeModal('orderModal')},1600);
+    }).catch(function(err){console.error(err);msg.className='ps-msg full error';msg.textContent='Order could not be submitted. Please try WhatsApp contact instead.';})
+    .finally(function(){btn.disabled=false;btn.textContent='Submit Order'});
+  });
+
+  function showAdmin(){
+    $('adminLoginForm').hidden=true;$('adminPanel').hidden=false;renderAdminPages();startOrders();
+  }
+  $('adminOpen').addEventListener('click',function(){
+    openModal('adminModal');
+    if(sessionStorage.getItem('taqwaPageAdmin')==='1')showAdmin();
+  });
+  $('adminLoginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('adminPassword').value===ADMIN_PASSWORD){sessionStorage.setItem('taqwaPageAdmin','1');$('adminPassword').value='';showAdmin();}
+    else{$('adminLoginMsg').className='ps-msg full error';$('adminLoginMsg').textContent='Wrong password.';}
+  });
+  $('adminLogout').addEventListener('click',function(){
+    sessionStorage.removeItem('taqwaPageAdmin');$('adminPanel').hidden=true;$('adminLoginForm').hidden=false;closeModal('adminModal');
+  });
+  document.querySelectorAll('[data-admin-tab]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('[data-admin-tab]').forEach(function(x){x.classList.toggle('active',x===b)});
+    $('adminPagesTab').hidden=b.getAttribute('data-admin-tab')!=='pages';
+    $('adminOrdersTab').hidden=b.getAttribute('data-admin-tab')!=='orders';
+  })});
+  function resetPageForm(){
+    $('pageForm').reset();$('editPageId').value='';$('pageFormTitle').textContent='Add a page to stock';$('pageSaveBtn').textContent='Add Page';
+    $('pageImagePreview').style.display='none';$('pageFormMsg').textContent='';
+  }
+  $('pageResetBtn').addEventListener('click',resetPageForm);
+  $('pageImageUrl').addEventListener('input',function(){
+    var u=safeUrl(this.value),img=$('pageImagePreview');img.src=u;img.style.display=u?'block':'none';
+  });
+  $('pageForm').addEventListener('submit',function(e){
+    e.preventDefault();var id=$('editPageId').value,msg=$('pageFormMsg'),btn=$('pageSaveBtn');
+    var data={name:$('pageName').value.trim(),followers:$('pageFollowers').value.trim(),category:$('pageCategory').value.trim(),
+      price:$('pagePrice').value.trim(),imageUrl:$('pageImageUrl').value.trim(),pageUrl:$('pageUrl').value.trim(),
+      status:$('pageStatus').value,reach:$('pageReach').value.trim(),description:$('pageDescription').value.trim(),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    btn.disabled=true;msg.className='ps-msg full';msg.textContent='Saving…';
+    var task=id?db.collection('pages').doc(id).update(data):db.collection('pages').add(Object.assign(data,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));
+    task.then(function(){msg.textContent=id?'Page updated successfully.':'Page added to stock successfully.';resetPageForm();msg.textContent=id?'Page updated successfully.':'Page added to stock successfully.';})
+    .catch(function(err){console.error(err);msg.className='ps-msg full error';msg.textContent='Could not save. Check Firestore rules and try again.';})
+    .finally(function(){btn.disabled=false});
+  });
+  $('adminPageList').addEventListener('click',function(e){
+    var edit=e.target.closest('[data-edit-page]'),del=e.target.closest('[data-delete-page]');
+    if(edit){var p=pages.find(function(x){return x.id===edit.getAttribute('data-edit-page')});if(!p)return;
+      $('editPageId').value=p.id;$('pageName').value=p.name||'';$('pageFollowers').value=p.followers||'';$('pageCategory').value=p.category||'';
+      $('pagePrice').value=p.price||'';$('pageImageUrl').value=p.imageUrl||p.image||'';$('pageUrl').value=p.pageUrl||'';
+      $('pageStatus').value=p.status||'available';$('pageReach').value=p.reach||'';$('pageDescription').value=p.description||'';
+      $('pageFormTitle').textContent='Edit page';$('pageSaveBtn').textContent='Update Page';
+      $('pageImageUrl').dispatchEvent(new Event('input'));$('adminModal').scrollTo({top:0,behavior:'smooth'});
+    }
+    if(del&&confirm('Delete this page from stock?')){
+      db.collection('pages').doc(del.getAttribute('data-delete-page')).delete().catch(function(err){console.error(err);alert('Delete failed. Check Firestore rules.');});
+    }
+  });
+  function startOrders(){
+    if(ordersStarted)return;ordersStarted=true;
+    db.collection('orders').onSnapshot(function(snap){
+      var orders=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return timeValue(b.createdAt)-timeValue(a.createdAt)});
+      $('adminOrderList').innerHTML=orders.length?orders.map(function(o){
+        var fb=safeUrl(o.facebookProfile),wa=String(o.whatsapp||o.contact||'').replace(/[^0-9]/g,'');
+        if(wa.indexOf('0')===0)wa='88'+wa;
+        return '<div class="ps-item"><b>'+esc(o.pageName||'Page order')+'</b> · '+esc(o.pagePrice||'')+
+        '<p><b>Buyer:</b> '+esc(o.buyerName||'')+'<br><b>Contact:</b> '+esc(o.contact||o.whatsapp||'')+
+        (fb?'<br><b>Facebook:</b> <a target="_blank" rel="noopener" href="'+esc(fb)+'">'+esc(o.facebookProfile)+'</a>':'')+
+        (o.note?'<br><b>Note:</b> '+esc(o.note):'')+'<br><b>Status:</b> '+esc(o.status||'new')+'</p>'+
+        '<div class="ps-item-actions">'+(wa?'<a class="ps-mini" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'">WhatsApp Buyer</a>':'')+
+        '<button class="ps-mini danger" type="button" data-delete-order="'+esc(o.id)+'">Delete Order</button></div></div>';
+      }).join(''):'<div class="ps-item">No customer orders yet.</div>';
+    },function(err){console.error(err);$('adminOrderList').innerHTML='<div class="ps-item">Could not load orders. Check Firestore rules for the orders collection.</div>';});
+  }
+  $('adminOrderList').addEventListener('click',function(e){
+    var del=e.target.closest('[data-delete-order]');
+    if(del&&confirm('Delete this order?'))db.collection('orders').doc(del.getAttribute('data-delete-order')).delete().catch(function(err){console.error(err);alert('Delete failed. Check Firestore rules.');});
+  });
 })();
 </script>
 </body>
